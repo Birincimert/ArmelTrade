@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="@Localizer.CurrentCulture">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,9 +10,36 @@
 </head>
 <body>
     <div class="top-bar p-2">
-        <div class="container d-flex justify-content-between align-items-center">
-            <span class="small"><i class="bi bi-telephone-fill"></i> +90 544 975 34 94</span>
-            <span class="small"><i class="bi bi-envelope-fill"></i> info@armeltrade.com</span>
+        <div class="container d-flex justify-content-between align-items-center flex-wrap">
+            <div class="d-flex gap-3">
+                <span class="small"><i class="bi bi-telephone-fill"></i> +90 544 975 34 94</span>
+                <span class="small"><i class="bi bi-envelope-fill"></i> info@armeltrade.com</span>
+            </div>
+
+            <!-- Dil Seçici -->
+            <div class="language-selector">
+                @{
+                    var currentCulture = Localizer.CurrentCulture;
+                    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+                }
+                <form id="languageForm" asp-area="" asp-controller="Language" asp-action="SetLanguage" method="post" class="d-inline">
+                    <input type="hidden" name="returnUrl" value="@returnUrl" />
+                    <div class="btn-group" role="group">
+                        <button type="submit" name="culture" value="tr"
+                                class="btn btn-sm @(currentCulture == "tr" ? "btn-primary" : "btn-outline-secondary")">
+                            <i class="bi bi-translate"></i> TR
+                        </button>
+                        <button type="submit" name="culture" value="en"
+                                class="btn btn-sm @(currentCulture == "en" ? "btn-primary" : "btn-outline-secondary")">
+                            <i class="bi bi-translate"></i> EN
+                        </button>
+                        <button type="submit" name="culture" value="ru"
+                                class="btn btn-sm @(currentCulture == "ru" ? "btn-primary" : "btn-outline-secondary")">
+                            <i class="bi bi-translate"></i> RU
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 
@@ -20,20 +47,19 @@
         <nav class="navbar navbar-expand-lg navbar-light py-3">
             <div class="container d-flex align-items-center gap-3">
                 <a class="navbar-brand fw-bold fs-3" asp-area="" asp-controller="Home" asp-action="Index">
-                    <i><img src="/images/armeltradepp_withoutbg.png" alt="ArmelTrade" width="70px" height="45px"/></i> ArmelTrade
+                    <i><img src="/images/armeltradepp_withoutbg.png" alt="ArmelTrade" width="70px" height="45px" /></i> ArmelTrade
                 </a>
 
                 <div class="search-bar-container" style="max-width: 750px; flex: 1;">
                     <form id="searchForm" asp-area="" asp-controller="Home" asp-action="SearchResults" method="get" class="position-relative">
                         <div class="search-input-group">
-                            <input 
-                                type="text" 
-                                name="q" 
-                                id="searchInput" 
-                                class="form-control" 
-                                placeholder="Ürün ara..."
-                                autocomplete="off"
-                                style="border: none; padding: 0.75rem 1rem;" />
+                            <input type="text"
+                                   name="q"
+                                   id="searchInput"
+                                   class="form-control"
+                                   placeholder="@Localizer.GetString("search.placeholder")"
+                                   autocomplete="off"
+                                   style="border: none; padding: 0.75rem 1rem;" />
                             <button type="submit" class="btn-red" style="border: none; background: var(--red-primary); color: white; padding: 0 1rem; cursor: pointer;">
                                 <i class="bi bi-search"></i>
                             </button>
@@ -48,16 +74,16 @@
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav ms-auto">
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Ana Sayfa</a>
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">@Localizer.GetString("navigation.home")</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Products">Ürünler</a>
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Products">@Localizer.GetString("navigation.products")</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="About">Hakkýmýzda</a>
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="About">@Localizer.GetString("navigation.about")</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Contact">Ýletiþim</a>
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Contact">@Localizer.GetString("navigation.contact")</a>
                         </li>
                     </ul>
                 </div>
@@ -79,19 +105,19 @@
             <div class="row">
                 <div class="col-md-4 mb-3">
                     <h5 class="fw-bold"><i class="bi bi-shop"></i> ArmelTrade</h5>
-                    <p class="small">Mobilya aksesuarlarý ve dýþ ticaret alanýnda profesyonel çözümler.</p>
+                    <p class="small">@Localizer.GetString("footer.companyDescription")</p>
                 </div>
                 <div class="col-md-4 mb-3">
-                    <h5 class="fw-bold">Hýzlý Linkler</h5>
+                    <h5 class="fw-bold">@Localizer.GetString("footer.quickLinks")</h5>
                     <ul class="list-unstyled">
-                        <li><a asp-area="" asp-controller="Home" asp-action="Index" class="text-white text-decoration-none">Ana Sayfa</a></li>
-                        <li><a asp-area="" asp-controller="Home" asp-action="Products" class="text-white text-decoration-none">Ürünler</a></li>
-                        <li><a asp-area="" asp-controller="Home" asp-action="About" class="text-white text-decoration-none">Hakkýmýzda</a></li>
-                        <li><a asp-area="" asp-controller="Home" asp-action="Contact" class="text-white text-decoration-none">Ýletiþim</a></li>
+                        <li><a asp-area="" asp-controller="Home" asp-action="Index" class="text-white text-decoration-none">@Localizer.GetString("navigation.home")</a></li>
+                        <li><a asp-area="" asp-controller="Home" asp-action="Products" class="text-white text-decoration-none">@Localizer.GetString("navigation.products")</a></li>
+                        <li><a asp-area="" asp-controller="Home" asp-action="About" class="text-white text-decoration-none">@Localizer.GetString("navigation.about")</a></li>
+                        <li><a asp-area="" asp-controller="Home" asp-action="Contact" class="text-white text-decoration-none">@Localizer.GetString("navigation.contact")</a></li>
                     </ul>
                 </div>
                 <div class="col-md-4 mb-3">
-                    <h5 class="fw-bold">Ýletiþim</h5>
+                    <h5 class="fw-bold">@Localizer.GetString("footer.contactInfo")</h5>
                     <p class="small mb-1"><i class="bi bi-telephone-fill"></i> +90 544 975 34 94</p>
                     <p class="small mb-1"><i class="bi bi-envelope-fill"></i> info@armeltrade.com</p>
                     <p class="small"><i class="bi bi-geo-alt-fill"></i> Ýstanbul, Türkiye</p>
@@ -99,7 +125,7 @@
             </div>
             <hr class="bg-white" />
             <div class="text-center">
-                <p class="mb-0 small">&copy; @DateTime.Now.Year ArmelTrade - Tüm Haklarý Saklýdýr</p>
+                <p class="mb-0 small">&copy; @DateTime.Now.Year ArmelTrade - @Localizer.GetString("footer.allRightsReserved")</p>
             </div>
         </div>
     </footer>

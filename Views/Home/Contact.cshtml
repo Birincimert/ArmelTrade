@@ -1,14 +1,14 @@
 @{
-    ViewData["Title"] = "Ýletiþim";
+    ViewData["Title"] = Localizer.GetString("contact.title");
 }
 
 <section class="hero-section text-white text-center py-5 mb-5">
     <div class="container">
         <h1 class="display-4 fw-bold mb-2">
             <i class="bi bi-envelope-fill me-2" style="color:var(--red-primary)"></i>
-            Ýletiþim
+            @Localizer.GetString("contact.title")
         </h1>
-        <p class="lead mb-0">Bize dilediðiniz zaman ulaþabilirsiniz. Talebinizi en kýsa sürede yanýtlarýz.</p>
+        <p class="lead mb-0">@Localizer.GetString("contact.subtitle")</p>
     </div>
 </section>
 
@@ -23,8 +23,8 @@
                     <div class="icon-circle mb-3" style="border-color: var(--red-primary);">
                         <i class="bi bi-telephone-fill" style="color: var(--red-primary); font-size: 1.75rem;"></i>
                     </div>
-                    <h5 class="fw-bold mb-1" style="color: var(--black);">Telefon</h5>
-                    <p class="text-muted mb-2">Hafta içi 09:00 - 18:00</p>
+                    <h5 class="fw-bold mb-1" style="color: var(--black);">@Localizer.GetString("contact.phone")</h5>
+                    <p class="text-muted mb-2">@Localizer.GetString("contact.phoneHours")</p>
                     <p class="mb-0 fs-5">
                         <a class="text-decoration-none" style="color: var(--black);">+90 544 975 34 94</a>
                     </p>
@@ -34,8 +34,8 @@
                     <div class="icon-circle mb-3" style="border-color: var(--red-primary);">
                         <i class="bi bi-envelope-fill" style="color: var(--red-primary); font-size: 1.75rem;"></i>
                     </div>
-                    <h5 class="fw-bold mb-1" style="color: var(--black);">E-posta</h5>
-                    <p class="text-muted mb-2">Teklif ve bilgi talepleriniz için</p>
+                    <h5 class="fw-bold mb-1" style="color: var(--black);">@Localizer.GetString("contact.email")</h5>
+                    <p class="text-muted mb-2">@Localizer.GetString("contact.emailDesc")</p>
                     <p class="mb-0 fs-5">
                         <a class="text-decoration-none" style="color: var(--black);">info@armeltrade.com</a>
                     </p>
@@ -45,21 +45,21 @@
                     <div class="icon-circle mb-3" style="border-color: var(--red-primary);">
                         <i class="bi bi-geo-alt-fill" style="color: var(--red-primary); font-size: 1.75rem;"></i>
                     </div>
-                    <h5 class="fw-bold mb-1" style="color: var(--black);">Adres</h5>
-                    <p class="text-muted mb-2">Merkez Ofis</p>
-                    <p class="mb-0 fs-5" style="color: var(--black);">Ýstanbul, Türkiye</p>
+                    <h5 class="fw-bold mb-1" style="color: var(--black);">@Localizer.GetString("contact.address")</h5>
+                    <p class="text-muted mb-2">@Localizer.GetString("contact.headquarters")</p>
+                    <p class="mb-0 fs-5" style="color: var(--black);">@Localizer.GetString("contact.location")</p>
                 </div>
             </div>
 
             <div class="d-flex flex-wrap gap-3 justify-content-center mt-4">
-                <a href="tel:+905551234567" class="btn btn-primary btn-lg fw-bold">
-                    <i class="bi bi-telephone-outbound me-2"></i>Hemen Ara
+                <a href="tel:+905449753494" class="btn btn-primary btn-lg fw-bold">
+                    <i class="bi bi-telephone-outbound me-2"></i>@Localizer.GetString("contact.callNow")
                 </a>
                 <a href="mailto:info@armeltrade.com" class="btn btn-outline-secondary btn-lg">
-                    <i class="bi bi-envelope-paper me-2"></i>E-posta Gönder
+                    <i class="bi bi-envelope-paper me-2"></i>@Localizer.GetString("contact.sendEmail")
                 </a>
                 <a href="https://maps.google.com" target="_blank" class="btn btn-outline-primary btn-lg">
-                    <i class="bi bi-geo-alt me-2"></i>Haritada Gör
+                    <i class="bi bi-geo-alt me-2"></i>@Localizer.GetString("contact.viewOnMap")
                 </a>
             </div>
 
@@ -72,12 +72,12 @@
             <div class="card border-0 shadow-sm h-100" style="border-left:5px solid var(--red-primary);">
                 <div class="card-body p-4">
                     <h5 class="fw-bold mb-3" style="color: var(--black);">
-                        <i class="bi bi-clock-history me-2" style="color: var(--red-primary);"></i>Çalýþma Saatleri
+                        <i class="bi bi-clock-history me-2" style="color: var(--red-primary);"></i>@Localizer.GetString("contact.workingHours")
                     </h5>
                     <ul class="list-unstyled text-muted mb-0">
-                        <li class="mb-2"><strong style="color: var(--black);">Pazartesi - Cuma:</strong> 09:00 - 18:00</li>
-                        <li class="mb-2"><strong style="color: var(--black);">Cumartesi:</strong> Kapalý</li>
-                        <li><strong style="color: var(--black);">Pazar:</strong> Kapalý</li>
+                        <li class="mb-2"><strong style="color: var(--black);">@Localizer.GetString("contact.mondayFriday")</strong> 09:00 - 18:00</li>
+                        <li class="mb-2"><strong style="color: var(--black);">@Localizer.GetString("contact.saturday")</strong> @Localizer.GetString("contact.closed")</li>
+                        <li><strong style="color: var(--black);">@Localizer.GetString("contact.sunday")</strong> @Localizer.GetString("contact.closed")</li>
                     </ul>
                 </div>
             </div>
@@ -86,12 +86,12 @@
             <div class="card border-0 shadow-sm h-100" style="border-left:5px solid var(--red-primary);">
                 <div class="card-body p-4">
                     <h5 class="fw-bold mb-3" style="color: var(--black);">
-                        <i class="bi bi-info-circle me-2" style="color: var(--red-primary);"></i>Hýzlý Yanýt Ýçin Ýpuçlarý
+                        <i class="bi bi-info-circle me-2" style="color: var(--red-primary);"></i>@Localizer.GetString("contact.quickResponseTips")
                     </h5>
                     <ul class="text-muted mb-0">
-                        <li>Talebinizi kýsa ve net yazýn.</li>
-                        <li>Varsa ürün kodu veya referans ekleyin.</li>
-                        <li>Ýrtibat telefonunuzu doðru yazdýðýnýzdan emin olun.</li>
+                        <li>@Localizer.GetString("contact.tip1")</li>
+                        <li>@Localizer.GetString("contact.tip2")</li>
+                        <li>@Localizer.GetString("contact.tip3")</li>
                     </ul>
                 </div>
             </div>
@@ -103,15 +103,15 @@
         <div class="card-body p-4 p-lg-5">
             <div class="row g-4 align-items-center">
                 <div class="col-lg-6">
-                    <h4 class="fw-bold mb-2" style="color: var(--black);">Merkez Ofis</h4>
-                    <p class="text-muted mb-3">Ýstanbul, Türkiye</p>
+                    <h4 class="fw-bold mb-2" style="color: var(--black);">@Localizer.GetString("contact.headquarters")</h4>
+                    <p class="text-muted mb-3">@Localizer.GetString("contact.location")</p>
                     <div class="d-flex flex-column gap-1 text-muted small">
-                        <span><i class="bi bi-telephone me-2 text-red"></i><a href="tel:+905551234567" class="text-decoration-none">+90 555 123 45 67</a></span>
+                        <span><i class="bi bi-telephone me-2 text-red"></i><a href="tel:+905449753494" class="text-decoration-none">+90 544 975 34 94</a></span>
                         <span><i class="bi bi-envelope me-2 text-red"></i><a href="mailto:info@armeltrade.com" class="text-decoration-none">info@armeltrade.com</a></span>
                     </div>
                     <div class="mt-3">
                         <a href="https://maps.google.com" target="_blank" class="btn btn-outline-primary btn-sm">
-                            <i class="bi bi-geo me-1"></i>Haritada Aç
+                            <i class="bi bi-geo me-1"></i>@Localizer.GetString("contact.openOnMap")
                         </a>
                     </div>
                 </div>
@@ -128,42 +128,42 @@
     <div class="card border-0 shadow-sm mb-5" style="border-top:5px solid var(--red-primary);">
         <div class="card-body p-4 p-lg-5">
             <h4 class="fw-bold mb-4" style="color: var(--black);">
-                <i class="bi bi-question-circle me-2" style="color: var(--red-primary);"></i> Sýk Sorulan Sorular
+                <i class="bi bi-question-circle me-2" style="color: var(--red-primary);"></i> @Localizer.GetString("contact.faq")
             </h4>
             <div class="accordion" id="faqAccordion">
                 <div class="accordion-item">
                     <h2 class="accordion-header" id="faq1h">
                         <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">
-                            Teklif dönüþ süreniz nedir?
+                            @Localizer.GetString("contact.faqQuestion1")
                         </button>
                     </h2>
                     <div id="faq1" class="accordion-collapse collapse show" aria-labelledby="faq1h" data-bs-parent="#faqAccordion">
                         <div class="accordion-body text-muted">
-                            Hafta içi gelen talepleri çoðunlukla ayný gün, en geç 24 saat içinde yanýtlarýz.
+                            @Localizer.GetString("contact.faqAnswer1")
                         </div>
                     </div>
                 </div>
                 <div class="accordion-item">
                     <h2 class="accordion-header" id="faq2h">
                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
-                            Minimum sipariþ miktarý var mý?
+                            @Localizer.GetString("contact.faqQuestion2")
                         </button>
                     </h2>
                     <div id="faq2" class="accordion-collapse collapse" aria-labelledby="faq2h" data-bs-parent="#faqAccordion">
                         <div class="accordion-body text-muted">
-                            Ürün gruplarýna göre deðiþebilir. Detay için bizimle iletiþime geçin.
+                            @Localizer.GetString("contact.faqAnswer2")
                         </div>
                     </div>
                 </div>
                 <div class="accordion-item">
                     <h2 class="accordion-header" id="faq3h">
                         <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
-                            Kargo ve teslimat süreciniz nasýl iþliyor?
+                            @Localizer.GetString("contact.faqQuestion3")
                         </button>
                     </h2>
                     <div id="faq3" class="accordion-collapse collapse" aria-labelledby="faq3h" data-bs-parent="#faqAccordion">
                         <div class="accordion-body text-muted">
-                            Sipariþ onayý sonrasý hazýrlýk baþlar, anlaþmalý lojistik ile sevkiyat yapýlýr; teslimat süresi bölgeye göre deðiþir.
+                            @Localizer.GetString("contact.faqAnswer3")
                         </div>
                     </div>
                 </div>
@@ -177,12 +177,12 @@
             <div class="card border-0 shadow-sm h-100">
                 <div class="card-body p-4">
                     <h5 class="fw-bold mb-3" style="color: var(--black);">
-                        <i class="bi bi-file-earmark-arrow-down me-2" style="color: var(--red-primary);"></i>Ýndirilebilir Dokümanlar (Eklenecek)
+                        <i class="bi bi-file-earmark-arrow-down me-2" style="color: var(--red-primary);"></i>@Localizer.GetString("contact.downloadableDocuments")
                     </h5>
                     <ul class="list-unstyled mb-0 text-muted">
-                        <li class="mb-2"><i class="bi bi-file-earmark-pdf me-2 text-red"></i><a href="#" class="text-decoration-none text-muted pe-none">Kurumsal Katalog (PDF)</a></li>
-                        <li class="mb-2"><i class="bi bi-file-earmark-text me-2 text-red"></i><a href="#" class="text-decoration-none text-muted pe-none">Ürün Listesi (XLSX)</a></li>
-                        <li><i class="bi bi-file-earmark-richtext me-2 text-red"></i><a href="#" class="text-decoration-none text-muted pe-none">Teknik Þartname Örneði</a></li>
+                        <li class="mb-2"><i class="bi bi-file-earmark-pdf me-2 text-red"></i><a href="#" class="text-decoration-none text-muted pe-none">@Localizer.GetString("contact.corporateCatalog")</a></li>
+                        <li class="mb-2"><i class="bi bi-file-earmark-text me-2 text-red"></i><a href="#" class="text-decoration-none text-muted pe-none">@Localizer.GetString("contact.productList")</a></li>
+                        <li><i class="bi bi-file-earmark-richtext me-2 text-red"></i><a href="#" class="text-decoration-none text-muted pe-none">@Localizer.GetString("contact.technicalSpec")</a></li>
                     </ul>
                 </div>
             </div>
@@ -191,14 +191,14 @@
             <div class="card border-0 shadow-sm h-100">
                 <div class="card-body p-4">
                     <h5 class="fw-bold mb-3" style="color: var(--black);">
-                        <i class="bi bi-share me-2" style="color: var(--red-primary);"></i>Bizi Takip Edin
+                        <i class="bi bi-share me-2" style="color: var(--red-primary);"></i>@Localizer.GetString("contact.followUs")
                     </h5>
                     <div class="d-flex flex-wrap gap-2">
-                        <a href="https://www.linkedin.com/in/ella-galstyan-2b5a911b8/?originalSubdomain=tr" class="btn btn-outline-primary"><i class="bi bi-linkedin me-1"></i>LinkedIn</a>
-                        <a href="https://www.instagram.com/armel_trade" class="btn btn-outline-primary"><i class="bi bi-instagram me-1"></i>Instagram</a>
+                        <a href="https://www.linkedin.com/in/ella-galstyan-2b5a911b8/?originalSubdomain=tr" class="btn btn-outline-primary" target="_blank"><i class="bi bi-linkedin me-1"></i>LinkedIn</a>
+                        <a href="https://www.instagram.com/armel_trade" target="_blank" class="btn btn-outline-primary"><i class="bi bi-instagram me-1"></i>Instagram</a>
                         <a href="#" class="btn btn-outline-primary"><i class="bi bi-facebook me-1"></i>Facebook</a>
                     </div>
-                    <p class="text-muted small mt-3 mb-0">Kampanya ve yeni ürün duyurularýný sosyal medya hesaplarýmýzdan takip edebilirsiniz.</p>
+                    <p class="text-muted small mt-3 mb-0">@Localizer.GetString("contact.socialMediaDesc")</p>
                 </div>
             </div>
         </div>

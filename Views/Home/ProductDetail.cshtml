@@ -1,14 +1,14 @@
 @model ArmelTrade.Application.DTOs.ProductDetailDto
 
 @{
-    ViewData["Title"] = Model?.Name ?? "Ürün Detayý";
+    ViewData["Title"] = Model?.Name ?? Localizer.GetString("productDetail.notFound");
 }
 
 @if (Model is null)
 {
     <div class="container my-4">
         <div class="alert alert-info">
-            Ürün bulunamadý veya görüntülenemiyor.
+            @Localizer.GetString("productDetail.notFound")
         </div>
     </div>
 }
@@ -17,8 +17,8 @@ else
     <div class="container my-4">
         <nav aria-label="breadcrumb" class="mb-4">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a asp-area="" asp-controller="Home" asp-action="Index">Ana Sayfa</a></li>
-                <li class="breadcrumb-item"><a asp-area="" asp-controller="Home" asp-action="Products">Ürünler</a></li>
+                <li class="breadcrumb-item"><a asp-area="" asp-controller="Home" asp-action="Index">@Localizer.GetString("productDetail.breadcrumbHome")</a></li>
+                <li class="breadcrumb-item"><a asp-area="" asp-controller="Home" asp-action="Products">@Localizer.GetString("productDetail.breadcrumbProducts")</a></li>
                 <li class="breadcrumb-item active">@Model.Name</li>
             </ol>
         </nav>
@@ -46,14 +46,14 @@ else
                 @if (!string.IsNullOrEmpty(Model.SKU))
                 {
                     <p class="text-muted mb-3 ">
-                        <strong>Ürün Kodu:</strong> @Model.SKU
+                        <strong>@Localizer.GetString("productDetail.productCode"):</strong> @Model.SKU
                     </p>
                 }
 
                 @if (Model.Category != null)
                 {
                     <p class="mb-3">
-                        <strong>Kategori:</strong>
+                        <strong>@Localizer.GetString("productDetail.category"):</strong>
                         <a asp-area="" asp-controller="Home" asp-action="Products" asp-route-categoryId="@Model.Category.Id" class="text-red">
                             @Model.Category.Name
                         </a>
@@ -63,24 +63,24 @@ else
                 @if (Model.SubCategory != null)
                 {
                     <p class="mb-3">
-                        <strong>Alt Kategori:</strong> @Model.SubCategory.Name
+                        <strong>@Localizer.GetString("productDetail.subCategory"):</strong> @Model.SubCategory.Name
                     </p>
                 }
 
                 @if (!string.IsNullOrEmpty(Model.ShortDescription))
                 {
                     <div class="mb-4 p-3 bg-light border-left border-red">
-                        <h5 class="fw-bold">Açýklama</h5>
+                        <h5 class="fw-bold">@Localizer.GetString("productDetail.shortDescription")</h5>
                         <p class="mb-0">@Model.ShortDescription</p>
                     </div>
                 }
 
                 <div class="d-grid gap-2 d-md-flex justify-content-center">
                     <a asp-area="" asp-controller="Home" asp-action="Products" class="btn btn-outline-secondary">
-                        <i class="bi bi-arrow-left me-2"></i>Ürünlere Dön
+                        <i class="bi bi-arrow-left me-2"></i>@Localizer.GetString("productDetail.backToProducts")
                     </a>
                     <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-outline-primary">
-                        <i class="bi bi-house me-2"></i>Ana Sayfa
+                        <i class="bi bi-house me-2"></i>@Localizer.GetString("productDetail.backToHome")
                     </a>
                 </div>
             </div>
@@ -92,7 +92,7 @@ else
                 <div class="col-12">
                     <div class="product-description-section p-4 bg-light border rounded-3">
                         <h3 class="fw-bold mb-3 text-center text-uppercase">
-                            <i class="bi bi-file-text text-red me-2"></i>Detaylý Açýklama
+                            <i class="bi bi-file-text text-red me-2"></i>@Localizer.GetString("productDetail.detailedDescription")
                         </h3>
                         <div class="product-description-container px-3">
                             @Html.Raw(Model.Description)

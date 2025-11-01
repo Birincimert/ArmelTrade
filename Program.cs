@@ -8,6 +8,7 @@ using AutoMapper;
 using ArmelTrade.Application.Mappers;
 using ArmelTrade.Domain.Entities;
 using Microsoft.AspNetCore.Identity;
+using ArmelTrade.Services; // YENÝ - Localization için
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -55,8 +56,20 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
 });
 
-// HttpContextAccessor - Authentication için gerekli
+// HttpContextAccessor - Authentication ve Localization için gerekli
 builder.Services.AddHttpContextAccessor();
+
+// --- YENÝ: JSON Localization Service ---
+builder.Services.AddSingleton<IJsonLocalizationService, JsonLocalizationService>();
+
+// Session için (dil tercihini saklamak için)
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession(options =>
+{
+    options.IdleTimeout = TimeSpan.FromDays(30);
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+});
 
 // --- ÖNEMLÝ: DI (BAÐIMLILIK ENJEKSÝYONU) KAYITLARI ---
 
@@ -113,6 +126,9 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
+
+// YENÝ: Session middleware (UseRouting öncesinde)
+app.UseSession();
 
 app.UseRouting();
 
