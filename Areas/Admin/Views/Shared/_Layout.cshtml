@@ -1,0 +1,108 @@
+@inject ArmelTrade.Application.Services.Admin.IAuthenticationService AuthService
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Armel Trade Admin</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav class="col-md-2 bg-dark text-white p-3 vh-100">
+                <div class="text-center mb-4">
+                    <h3>Armel Trade</h3>
+                    <small class="text-muted">Admin Panel</small>
+                </div>
+
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link text-white" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                            <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item mt-3">
+                        <small class="text-muted d-block ps-3 mb-2">KATALOG</small>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" asp-area="Admin" asp-controller="Categories" asp-action="Index">
+                            <i class="fas fa-folder me-2"></i>Kategoriler
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" asp-area="Admin" asp-controller="SubCategories" asp-action="Index">
+                            <i class="fas fa-folder-open me-2"></i>Alt Kategoriler
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" asp-area="Admin" asp-controller="Products" asp-action="Index">
+                            <i class="fas fa-box me-2"></i>Ürünler
+                        </a>
+                    </li>
+                    <li class="nav-item mt-3">
+                        <small class="text-muted d-block ps-3 mb-2">SÝSTEM</small>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" asp-area="Admin" asp-controller="Account" asp-action="Users">
+                            <i class="fas fa-users me-2"></i>Kullanýcýlar
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white" asp-area="" asp-controller="Home" asp-action="Index" target="_blank">
+                            <i class="fas fa-globe me-2"></i>Siteyi Görüntüle
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="mt-auto pt-3 border-top border-secondary">
+                    <form asp-area="Admin" asp-controller="Account" asp-action="Logout" method="post">
+                        <button type="submit" class="btn btn-danger w-100">
+                            <i class="fas fa-sign-out-alt me-2"></i>Çýkýþ Yap
+                        </button>
+                    </form>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="col-md-10 p-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>@ViewData["Title"]</h2>
+                    <span class="text-muted">
+                        <i class="fas fa-clock me-1"></i>
+                        @DateTime.Now.ToString("dd MMMM yyyy, HH:mm")
+                    </span>
+                </div>
+
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <i class="fas fa-check-circle me-2"></i>
+                        @TempData["SuccessMessage"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+
+                @if (TempData["ErrorMessage"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="fas fa-exclamation-circle me-2"></i>
+                        @TempData["ErrorMessage"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/admin.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

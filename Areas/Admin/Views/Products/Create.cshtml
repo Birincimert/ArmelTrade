@@ -1,0 +1,135 @@
+@model ArmelTrade.Application.DTOs.Admin.ProductDto
+
+@{
+    ViewData["Title"] = "Yeni Ürün";
+}
+
+<div class="row">
+    <div class="col-md-10 mx-auto">
+        <div class="card shadow">
+            <div class="card-header">
+                <h4 class="mb-0">@ViewData["Title"]</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <h5 class="mb-3">Temel Bilgiler</h5>
+                            
+                            <div class="mb-3">
+                                <label asp-for="Name" class="form-label"></label>
+                                <input asp-for="Name" class="form-control" />
+                                <span asp-validation-for="Name" class="text-danger"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="ProductCode" class="form-label"></label>
+                                <input asp-for="ProductCode" class="form-control" />
+                                <span asp-validation-for="ProductCode" class="text-danger"></span>
+                                <small class="form-text text-muted">Benzersiz bir ürün kodu (opsiyonel)</small>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="ShortDescription" class="form-label"></label>
+                                <textarea asp-for="ShortDescription" class="form-control" rows="2"></textarea>
+                                <span asp-validation-for="ShortDescription" class="text-danger"></span>
+                                <small class="form-text text-muted">Ürün listelerinde gösterilecek kýsa açýklama</small>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="Description" class="form-label"></label>
+                                <textarea asp-for="Description" class="form-control" rows="6" id="productDescription"></textarea>
+                                <span asp-validation-for="Description" class="text-danger"></span>
+                                <small class="form-text text-muted">Detaylý ürün açýklamasý</small>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <h5 class="mb-3">Kategori & Durum</h5>
+                            
+                            <div class="mb-3">
+                                <label asp-for="CategoryId" class="form-label"></label>
+                                <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.Categories" id="categorySelect">
+                                    <option value="">Kategori Seçin</option>
+                                </select>
+                                <span asp-validation-for="CategoryId" class="text-danger"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="SubCategoryId" class="form-label"></label>
+                                <select asp-for="SubCategoryId" class="form-select" asp-items="ViewBag.SubCategories" id="subCategorySelect">
+                                    <option value="">Alt Kategori Seçin (Opsiyonel)</option>
+                                </select>
+                                <span asp-validation-for="SubCategoryId" class="text-danger"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="DisplayOrder" class="form-label"></label>
+                                <input asp-for="DisplayOrder" class="form-control" type="number" value="0" />
+                                <span asp-validation-for="DisplayOrder" class="text-danger"></span>
+                                <small class="form-text text-muted">Küçük sayý önce gösterilir</small>
+                            </div>
+
+                            <div class="card bg-light mb-3">
+                                <div class="card-body">
+                                    <div class="form-check mb-2">
+                                        <input asp-for="IsActive" class="form-check-input" type="checkbox" checked />
+                                        <label asp-for="IsActive" class="form-check-label"></label>
+                                    </div>
+
+                                    <div class="form-check">
+                                        <input asp-for="IsFeatured" class="form-check-input" type="checkbox" />
+                                        <label asp-for="IsFeatured" class="form-check-label"></label>
+                                        <small class="form-text text-muted d-block">Anasayfada öne çýkar</small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="alert alert-info">
+                                <i class="fas fa-info-circle me-2"></i>
+                                <small>Ürünü oluþturduktan sonra görselleri ekleyebileceksiniz.</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr />
+
+                    <div class="d-flex justify-content-between">
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Ýptal
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>Kaydet ve Görsellere Geç
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(document).ready(function() {
+            // Kategori deðiþtiðinde alt kategorileri yükle
+            $('#categorySelect').on('change', function() {
+                var categoryId = $(this).val();
+                var $subCategorySelect = $('#subCategorySelect');
+                
+                $subCategorySelect.empty().append('<option value="">Yükleniyor...</option>');
+                
+                if (categoryId) {
+                    $.get('/Admin/SubCategories/GetByCategory/' + categoryId, function(data) {
+                        $subCategorySelect.empty().append('<option value="">Alt Kategori Seçin (Opsiyonel)</option>');
+                        $.each(data, function(i, item) {
+                            $subCategorySelect.append($('<option></option>').val(item.id).text(item.name));
+                        });
+                    });
+                } else {
+                    $subCategorySelect.empty().append('<option value="">Önce kategori seçin</option>');
+                }
+            });
+        });
+    </script>
+}

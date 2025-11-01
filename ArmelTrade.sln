@@ -1,0 +1,43 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36310.24 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ArmelTrade.Web", "ArmelTrade.Web.csproj", "{F726CC41-B06E-4614-AFDB-82D0A4EAF4BF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ArmelTrade.Domain", "ArmelTrade.Domain\ArmelTrade.Domain.csproj", "{408C6226-FBD5-4D86-A7B2-7FF8E0F1B739}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ArmelTrade.Application", "ArmelTrade.Application\ArmelTrade.Application.csproj", "{C856E7D7-33E6-4B6B-8F70-24F5745A4FCC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ArmelTrade.Infrastructure", "ArmelTrade.Infrastructure\ArmelTrade.Infrastructure.csproj", "{808413E9-13EB-4531-AB5D-2EB2FB69E944}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F726CC41-B06E-4614-AFDB-82D0A4EAF4BF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F726CC41-B06E-4614-AFDB-82D0A4EAF4BF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F726CC41-B06E-4614-AFDB-82D0A4EAF4BF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F726CC41-B06E-4614-AFDB-82D0A4EAF4BF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{408C6226-FBD5-4D86-A7B2-7FF8E0F1B739}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{408C6226-FBD5-4D86-A7B2-7FF8E0F1B739}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{408C6226-FBD5-4D86-A7B2-7FF8E0F1B739}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{408C6226-FBD5-4D86-A7B2-7FF8E0F1B739}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C856E7D7-33E6-4B6B-8F70-24F5745A4FCC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C856E7D7-33E6-4B6B-8F70-24F5745A4FCC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C856E7D7-33E6-4B6B-8F70-24F5745A4FCC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C856E7D7-33E6-4B6B-8F70-24F5745A4FCC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{808413E9-13EB-4531-AB5D-2EB2FB69E944}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{808413E9-13EB-4531-AB5D-2EB2FB69E944}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{808413E9-13EB-4531-AB5D-2EB2FB69E944}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{808413E9-13EB-4531-AB5D-2EB2FB69E944}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {8304C156-90CB-4C7F-A03C-60D03F76CF00}
+	EndGlobalSection
+EndGlobal

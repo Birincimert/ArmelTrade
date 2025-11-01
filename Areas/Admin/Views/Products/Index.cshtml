@@ -1,0 +1,135 @@
+@model IEnumerable<ArmelTrade.Application.DTOs.Admin.ProductDto>
+
+@{
+    ViewData["Title"] = "Ürünler";
+    var selectedCategoryId = ViewBag.SelectedCategoryId as string ?? "";
+    var selectedSubCategoryId = ViewBag.SelectedSubCategoryId as string ?? "";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex align-items-center gap-3">
+        <h2 class="mb-0">Ürünler</h2>
+        
+        <!-- Kategori Filtreleme -->
+        <select id="categoryFilter" class="form-select form-select-sm" style="width: 200px;" onchange="applyFilter();">
+            <option value="">Kategori Seç</option>
+            @foreach (var category in (ViewBag.Categories ?? new List<dynamic>()))
+            {
+                <option value="@category.Id">@category.Name</option>
+            }
+        </select>
+        
+        <!-- Alt Kategori Filtreleme -->
+        <select id="subCategoryFilter" class="form-select form-select-sm" style="width: 220px;" onchange="applyFilter();">
+            <option value="">Alt Kategori Seç</option>
+            @foreach (var subCategory in (ViewBag.SubCategories ?? new List<dynamic>()))
+            {
+                <option value="@subCategory.Id">@subCategory.Name</option>
+            }
+        </select>
+        
+        <!-- Filtreleri Sýfýrla -->
+        @if (!string.IsNullOrEmpty(selectedCategoryId) || !string.IsNullOrEmpty(selectedSubCategoryId))
+        {
+            <a href="@Url.Action("Index")" class="btn btn-sm btn-outline-secondary">
+                <i class="fas fa-times me-1"></i>Sýfýrla
+            </a>
+        }
+    </div>
+    
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="fas fa-plus me-2"></i>Yeni Ürün
+    </a>
+</div>
+
+<!-- Ürün Tablosu -->
+<div class="card shadow">
+    <div class="card-body">
+        @if (Model.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Görsel</th>
+                            <th>Ürün Adý</th>
+                            <th>Kod</th>
+                            <th>Kategori</th>
+                            <th>Durum</th>
+                            <th class="text-end">Ýþlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var product in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(product.PrimaryImagePath))
+                                    {
+                                        <img src="@product.PrimaryImagePath" alt="@product.Name" style="width: 60px; height: 60px; object-fit: cover; border-radius: 4px;" />
+                                    }
+                                    else
+                                    {
+                                        <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="width: 60px; height: 60px; border-radius: 4px;">
+                                            <i class="fas fa-image"></i>
+                                        </div>
+                                    }
+                                </td>
+                                <td>
+                                    <strong>@product.Name</strong><br>
+                                    <small class="text-muted">@product.ShortDescription</small><br>
+                                    @if (product.IsFeatured)
+                                    {
+                                        <span class="badge bg-warning text-dark"><i class="fas fa-star"></i> Öne Çýkan</span>
+                                    }
+                                    <span class="badge bg-info">@product.ImageCount Görsel</span>
+                                </td>
+                                <td>@(!string.IsNullOrEmpty(product.ProductCode) ? product.ProductCode : "-")</td>
+                                <td>
+                                    <strong>@product.CategoryName</strong>
+                                    @if (!string.IsNullOrEmpty(product.SubCategoryName))
+                                    {
+                                        <br><small class="text-muted">@product.SubCategoryName</small>
+                                    }
+                                </td>
+                                <td>@(product.IsActive ? Html.Raw("<span class=\"badge bg-success\">Aktif</span>") : Html.Raw("<span class=\"badge bg-danger\">Pasif</span>"))</td>
+                                <td class="text-end">
+                                    <a asp-action="Edit" asp-route-id="@product.Id" class="btn btn-sm btn-warning" title="Düzenle"><i class="fas fa-edit"></i></a>
+                                    <a asp-action="EditImages" asp-route-id="@product.Id" class="btn btn-sm btn-info" title="Görseller"><i class="fas fa-images"></i></a>
+                                    <form asp-action="ToggleFeatured" asp-route-id="@product.Id" method="post" class="d-inline">
+                                        <button type="submit" class="btn btn-sm @(product.IsFeatured ? "btn-warning" : "btn-outline-warning")" title="Öne Çýkat">
+                                            <i class="fas fa-star"></i>
+                                        </button>
+                                    </form>
+                                    <form asp-action="Delete" asp-route-id="@product.Id" method="post" class="d-inline" onsubmit="return confirm('Silmek istediðinizden emin misiniz?')">
+                                        <button type="submit" class="btn btn-sm btn-danger" title="Sil"><i class="fas fa-trash"></i></button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info"><i class="fas fa-info-circle me-2"></i>Henüz ürün eklenmemiþ.</div>
+        }
+    </div>
+</div>
+
+<script>
+window.addEventListener('load', function() {
+    if ('@selectedCategoryId') document.getElementById('categoryFilter').value = '@selectedCategoryId';
+    if ('@selectedSubCategoryId') document.getElementById('subCategoryFilter').value = '@selectedSubCategoryId';
+});
+
+function applyFilter() {
+    var categoryId = document.getElementById('categoryFilter').value;
+    var subCategoryId = document.getElementById('subCategoryFilter').value;
+    var url = '@Url.Action("Index")?';
+    if (categoryId) url += 'categoryId=' + categoryId + '&';
+    if (subCategoryId) url += 'subCategoryId=' + subCategoryId + '&';
+    window.location.href = url.replace(/&$/, '').replace(/\?$/, '');
+}
+</script>

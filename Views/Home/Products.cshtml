@@ -1,0 +1,51 @@
+@model IEnumerable<ArmelTrade.Application.DTOs.ProductListDto>
+
+@{
+    ViewData["Title"] = "Ürünler";
+}
+
+<div class="container my-4">
+    <h1 class="mb-4"><i class="bi bi-box-seam"></i> Tüm Ürünler</h1>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row g-4">
+            @foreach (var product in Model)
+            {
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="card h-100 shadow-sm">
+                        <div style="height: 200px; background: #f8f9fa;" class="d-flex align-items-center justify-content-center">
+                            @if (!string.IsNullOrEmpty(product.PrimaryImagePath))
+                            {
+                                <img src="@product.PrimaryImagePath" class="w-100 h-100" style="object-fit: cover;" alt="@product.Name">
+                            }
+                            else
+                            {
+                                <i class="bi bi-image text-muted" style="font-size: 3rem;"></i>
+                            }
+                        </div>
+                        <div class="card-body">
+                            <span class="badge bg-primary mb-2">@product.CategoryName</span>
+                            <h5 class="card-title">@product.Name</h5>
+                            <p class="card-text text-muted small">@product.ShortDescription</p>
+                            <a asp-area="" asp-controller="Home" asp-action="ProductDetail" asp-route-id="@product.Id" class="btn btn-primary w-100">
+                                <i class="bi bi-eye"></i> Detay
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info text-center py-5">
+            <i class="bi bi-inbox display-1 d-block mb-3 text-muted"></i>
+            <h4>Ürün Bulunamadý</h4>
+            <p class="text-muted">Bu kategoride henüz ürün bulunmamaktadýr.</p>
+            <a asp-area="" asp-controller="Home" asp-action="Products" class="btn btn-primary mt-3">
+                <i class="bi bi-arrow-left"></i> Tüm Ürünlere Dön
+            </a>
+        </div>
+    }
+</div>

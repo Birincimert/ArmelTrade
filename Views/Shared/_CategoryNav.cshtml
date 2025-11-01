@@ -1,0 +1,63 @@
+﻿@* 
+    Kategori Navigasyon Menüsü - Alt Kategori Dropdown (Hover ile)
+    DDD: Public Bounded Context - Müşterilere yönelik kategori navigasyonu
+*@
+
+@inject ArmelTrade.Application.Services.Admin.ICategoryManagementService CategoryService
+
+@{
+    // Alt kategorilerle birlikte aktif kategorileri çekiyoruz
+    var categories = await CategoryService.GetActiveCategoriesWithSubCategoriesAsync();
+}
+
+<div class="mega-menu-container">
+    <div class="container">
+        <ul class="mega-menu">
+            <li class="mega-menu-item">
+                <a class="mega-menu-link" asp-area="" asp-controller="Home" asp-action="Products">
+                    <i class="bi bi-grid-fill me-1"></i> Tüm Ürünler
+                </a>
+            </li>
+
+            @foreach (var category in categories.OrderBy(c => c.DisplayOrder))
+            {
+                var hasSubs = category.SubCategories != null && category.SubCategories.Any(sc => sc.IsActive);
+                if (hasSubs)
+                {
+                    <li class="mega-menu-item has-dropdown">
+                        <a class="mega-menu-link" asp-area="" asp-controller="Home" asp-action="Products" asp-route-categoryId="@category.Id">
+                            <i class="bi bi-folder me-1"></i>@category.Name
+                            <i class="bi bi-chevron-down dropdown-icon"></i>
+                        </a>
+
+                        <div class="mega-dropdown">
+                            <div class="mega-dropdown-inner">
+                                <div class="mega-dropdown-header">
+                                    <h6>@category.Name Alt Kategoriler</h6>
+                                </div>
+                                <div class="row">
+                                    @foreach (var sc in category.SubCategories!.Where(sc => sc.IsActive).OrderBy(sc => sc.DisplayOrder))
+                                    {
+                                        <div class="col-md-4">
+                                            <a class="mega-dropdown-item" asp-area="" asp-controller="Home" asp-action="Products" asp-route-subCategoryId="@sc.Id">
+                                                <i class="bi bi-chevron-right"></i>@sc.Name
+                                            </a>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                }
+                else
+                {
+                    <li class="mega-menu-item">
+                        <a class="mega-menu-link" asp-area="" asp-controller="Home" asp-action="Products" asp-route-categoryId="@category.Id">
+                            <i class="bi bi-folder me-1"></i>@category.Name
+                        </a>
+                    </li>
+                }
+            }
+        </ul>
+    </div>
+</div>

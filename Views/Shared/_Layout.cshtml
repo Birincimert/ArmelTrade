@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ArmelTrade</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <div class="top-bar p-2">
+        <div class="container d-flex justify-content-between align-items-center">
+            <span class="small"><i class="bi bi-telephone-fill"></i> +90 544 975 34 94</span>
+            <span class="small"><i class="bi bi-envelope-fill"></i> info@armeltrade.com</span>
+        </div>
+    </div>
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light py-3">
+            <div class="container d-flex align-items-center gap-3">
+                <a class="navbar-brand fw-bold fs-3" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i><img src="/images/armeltradepp_withoutbg.png" alt="ArmelTrade" width="70px" height="45px"/></i> ArmelTrade
+                </a>
+
+                <div class="search-bar-container" style="max-width: 750px; flex: 1;">
+                    <form id="searchForm" asp-area="" asp-controller="Home" asp-action="SearchResults" method="get" class="position-relative">
+                        <div class="search-input-group">
+                            <input 
+                                type="text" 
+                                name="q" 
+                                id="searchInput" 
+                                class="form-control" 
+                                placeholder="Ürün ara..."
+                                autocomplete="off"
+                                style="border: none; padding: 0.75rem 1rem;" />
+                            <button type="submit" class="btn-red" style="border: none; background: var(--red-primary); color: white; padding: 0 1rem; cursor: pointer;">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </div>
+                        <div id="searchSuggestions" class="search-suggestions position-absolute w-100 bg-white border rounded-bottom" style="display: none; top: 100%; left: 0; z-index: 1000; max-height: 750px; overflow-y: auto;"></div>
+                    </form>
+                </div>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Ana Sayfa</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Products">Ürünler</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="About">Hakkýmýzda</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Contact">Ýletiþim</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <div class="category-bar border-bottom">
+            @await Html.PartialAsync("_CategoryNav")
+        </div>
+    </header>
+
+    <div class="container my-4">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer text-white mt-5">
+        <div class="container py-4">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5 class="fw-bold"><i class="bi bi-shop"></i> ArmelTrade</h5>
+                    <p class="small">Mobilya aksesuarlarý ve dýþ ticaret alanýnda profesyonel çözümler.</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5 class="fw-bold">Hýzlý Linkler</h5>
+                    <ul class="list-unstyled">
+                        <li><a asp-area="" asp-controller="Home" asp-action="Index" class="text-white text-decoration-none">Ana Sayfa</a></li>
+                        <li><a asp-area="" asp-controller="Home" asp-action="Products" class="text-white text-decoration-none">Ürünler</a></li>
+                        <li><a asp-area="" asp-controller="Home" asp-action="About" class="text-white text-decoration-none">Hakkýmýzda</a></li>
+                        <li><a asp-area="" asp-controller="Home" asp-action="Contact" class="text-white text-decoration-none">Ýletiþim</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5 class="fw-bold">Ýletiþim</h5>
+                    <p class="small mb-1"><i class="bi bi-telephone-fill"></i> +90 544 975 34 94</p>
+                    <p class="small mb-1"><i class="bi bi-envelope-fill"></i> info@armeltrade.com</p>
+                    <p class="small"><i class="bi bi-geo-alt-fill"></i> Ýstanbul, Türkiye</p>
+                </div>
+            </div>
+            <hr class="bg-white" />
+            <div class="text-center">
+                <p class="mb-0 small">&copy; @DateTime.Now.Year ArmelTrade - Tüm Haklarý Saklýdýr</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/search.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

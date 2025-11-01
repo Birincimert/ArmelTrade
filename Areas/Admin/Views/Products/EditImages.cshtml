@@ -1,0 +1,200 @@
+@model IEnumerable<ArmelTrade.Application.DTOs.Admin.ProductImageDto>
+
+@{
+    ViewData["Title"] = "Ürün Görselleri";
+    var product = ViewBag.Product as ArmelTrade.Application.DTOs.Admin.ProductDto;
+}
+
+<div class="row">
+    <div class="col-12">
+        <div class="card shadow mb-4">
+            <div class="card-header bg-primary text-white">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h4 class="mb-1"><i class="bi bi-images"></i> @ViewData["Title"]</h4>
+                        <small>Ürün: <strong>@product?.Name</strong></small>
+                    </div>
+                    <div>
+                        <a asp-action="Edit" asp-route-id="@product?.Id" class="btn btn-light btn-sm">
+                            <i class="bi bi-pencil"></i> Ürünü Düzenle
+                        </a>
+                        <a asp-action="Index" class="btn btn-light btn-sm">
+                            <i class="bi bi-list"></i> Ürün Listesi
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i>
+                    <strong>Bilgi:</strong> Görseller <code>wwwroot/uploads/products/</code> klasörüne kaydedilir.
+                </div>
+
+                <div class="card bg-light mb-4">
+                    <div class="card-body">
+                        <h5 class="mb-3"><i class="bi bi-upload"></i> Yeni Görsel Yükle</h5>
+                        
+                        <form asp-action="UploadImage" asp-route-id="@product?.Id" method="post" enctype="multipart/form-data">
+                            <div class="row">
+                                <div class="col-md-5">
+                                    <div class="mb-3">
+                                        <label for="file" class="form-label fw-bold">Görsel Dosyasý</label>
+                                        <input type="file" class="form-control" id="file" name="file" accept="image/*" required>
+                                        <small class="text-muted">JPG, PNG, GIF, WEBP (Max: 5MB)</small>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-5">
+                                    <div class="mb-3">
+                                        <label for="altText" class="form-label fw-bold">Alt Metin (SEO)</label>
+                                        <input type="text" class="form-control" id="altText" name="altText" 
+                                               placeholder="Görseli açýklayan metin" required>
+                                        <small class="text-muted">SEO ve eriþilebilirlik için</small>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-2">
+                                    <label class="form-label fw-bold">&nbsp;</label>
+                                    <div class="form-check mb-2">
+                                        <input type="checkbox" class="form-check-input" id="isPrimary" name="isPrimary">
+                                        <label class="form-check-label" for="isPrimary">Ana Görsel</label>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary w-100">
+                                        <i class="bi bi-upload"></i> Yükle
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <div id="imagePreview" class="mt-3" style="display: none;">
+                            <div class="alert alert-success">
+                                <strong><i class="bi bi-eye"></i> Önizleme:</strong><br>
+                                <img id="previewImg" src="#" alt="Önizleme" class="mt-2 rounded shadow-sm" style="max-height: 200px;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h5 class="mb-3"><i class="bi bi-card-image"></i> Mevcut Görseller (@Model.Count())</h5>
+
+                @if (Model.Any())
+                {
+                    <div class="row g-3">
+                        @foreach (var image in Model.OrderBy(i => i.DisplayOrder))
+                        {
+                            <div class="col-md-3">
+                                <div class="card h-100 @(image.IsPrimary ? "border-primary" : "")">
+                                    @if (image.IsPrimary)
+                                    {
+                                        <div class="position-absolute top-0 start-0 m-2" style="z-index: 10;">
+                                            <span class="badge bg-primary">
+                                                <i class="bi bi-star-fill"></i> Ana Görsel
+                                            </span>
+                                        </div>
+                                    }
+                                    
+                                    <div class="position-relative" style="height: 200px; background: #f8f9fa;">
+                                        <img src="@image.FilePath" alt="@image.AltText" 
+                                             class="w-100 h-100 p-2" style="object-fit: contain;"
+                                             onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'d-flex align-items-center justify-content-center h-100\'><i class=\'bi bi-exclamation-triangle text-danger\' style=\'font-size: 3rem;\'></i><p class=\'text-danger\'>Görsel yüklenemedi</p></div>';">
+                                    </div>
+                                    
+                                    <div class="card-body">
+                                        <p class="small mb-2">
+                                            <strong>Alt Metin:</strong><br>
+                                            <span class="text-muted">@image.AltText</span>
+                                        </p>
+                                        <p class="small mb-2">
+                                            <strong>Sýra:</strong> <span class="badge bg-info">@image.DisplayOrder</span>
+                                        </p>
+                                        <p class="small mb-3">
+                                            <strong>Dosya:</strong><br>
+                                            <code style="font-size: 0.7rem; word-break: break-all;">@image.FilePath</code>
+                                        </p>
+                                        
+                                        <div class="d-grid gap-2">
+                                            @if (!image.IsPrimary)
+                                            {
+                                                <form asp-action="SetPrimaryImage" method="post">
+                                                    <input type="hidden" name="imageId" value="@image.Id">
+                                                    <input type="hidden" name="productId" value="@product?.Id">
+                                                    <button type="submit" class="btn btn-sm btn-outline-primary w-100">
+                                                        <i class="bi bi-star"></i> Ana Yap
+                                                    </button>
+                                                </form>
+                                            }
+                                            
+                                            <form asp-action="DeleteImage" asp-route-imageId="@image.Id" asp-route-productId="@product?.Id" method="post">
+                                                <button type="submit" class="btn btn-sm btn-danger w-100" 
+                                                        onclick="return confirm('Bu görseli silmek istediðinizden emin misiniz?')">
+                                                    <i class="bi bi-trash"></i> Sil
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle"></i>
+                        <strong>Henüz görsel eklenmemiþ.</strong> Yukarýdaki formu kullanarak görsel ekleyebilirsiniz.
+                    </div>
+                }
+
+                <hr class="my-4">
+
+                <div class="alert alert-info border-0">
+                    <h6 class="fw-bold"><i class="bi bi-lightbulb"></i> Ýpuçlarý</h6>
+                    <ul class="mb-0 small">
+                        <li>Ana görsel, ürün listelerinde ve detay sayfasýnda öncelikle gösterilir</li>
+                        <li>Her ürünün mutlaka bir ana görseli olmalýdýr</li>
+                        <li>SEO için tüm görsellere anlamlý alt metin ekleyin</li>
+                        <li>En iyi görüntüleme için 800x800 piksel veya daha yüksek çözünürlük önerilir</li>
+                        <li><strong>Görsel Yolu:</strong> <code>/uploads/products/dosyaadi.jpg</code></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            $('#file').on('change', function(e) {
+                var file = e.target.files[0];
+                if (file && file.type.match('image.*')) {
+                    // Dosya boyutu kontrolü
+                    if (file.size > 5 * 1024 * 1024) {
+                        alert('Dosya boyutu 5MB\'dan küçük olmalýdýr!');
+                        $(this).val('');
+                        $('#imagePreview').hide();
+                        return;
+                    }
+                    
+                    var reader = new FileReader();
+                    reader.onload = function(e) {
+                        $('#previewImg').attr('src', e.target.result);
+                        $('#imagePreview').fadeIn();
+                    };
+                    reader.readAsDataURL(file);
+                    
+                    // Alt metni otomatik doldur
+                    if (!$('#altText').val()) {
+                        var fileName = file.name.replace(/\.[^/.]+$/, "");
+                        $('#altText').val(fileName);
+                    }
+                } else {
+                    alert('Lütfen bir görsel dosyasý seçin!');
+                    $(this).val('');
+                    $('#imagePreview').hide();
+                }
+            });
+        });
+    </script>
+}

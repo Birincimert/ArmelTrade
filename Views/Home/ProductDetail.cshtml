@@ -1,0 +1,116 @@
+@model ArmelTrade.Application.DTOs.ProductDetailDto
+
+@{
+    ViewData["Title"] = Model?.Name ?? "Ürün Detayý";
+}
+
+@if (Model is null)
+{
+    <div class="container my-4">
+        <div class="alert alert-info">
+            Ürün bulunamadý veya görüntülenemiyor.
+        </div>
+    </div>
+}
+else
+{
+    <div class="container my-4">
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-area="" asp-controller="Home" asp-action="Index">Ana Sayfa</a></li>
+                <li class="breadcrumb-item"><a asp-area="" asp-controller="Home" asp-action="Products">Ürünler</a></li>
+                <li class="breadcrumb-item active">@Model.Name</li>
+            </ol>
+        </nav>
+
+        <div class="row mb-5">
+            <div class="col-lg-6">
+                <div class="product-image-container mb-3">
+                    <img id="mainImage" src="@Model.MainImagePath" alt="@Model.Name" class="img-fluid" />
+                </div>
+
+                @if (Model.Images != null && Model.Images.Any())
+                {
+                    <div class="d-flex gap-3 flex-wrap">
+                        @foreach (var image in Model.Images)
+                        {
+                            <img src="@image.ImagePath" alt="@Model.Name" class="thumbnail-img @(image.IsMainImage ? "active" : "")" onclick="changeMainImage(this)" style="cursor: pointer;" />
+                        }
+                    </div>
+                }
+            </div>
+
+            <div class="col-lg-6">
+                <h1 class="product-title d-flex justify-content-center">@Model.Name</h1>
+
+                @if (!string.IsNullOrEmpty(Model.SKU))
+                {
+                    <p class="text-muted mb-3 ">
+                        <strong>Ürün Kodu:</strong> @Model.SKU
+                    </p>
+                }
+
+                @if (Model.Category != null)
+                {
+                    <p class="mb-3">
+                        <strong>Kategori:</strong>
+                        <a asp-area="" asp-controller="Home" asp-action="Products" asp-route-categoryId="@Model.Category.Id" class="text-red">
+                            @Model.Category.Name
+                        </a>
+                    </p>
+                }
+
+                @if (Model.SubCategory != null)
+                {
+                    <p class="mb-3">
+                        <strong>Alt Kategori:</strong> @Model.SubCategory.Name
+                    </p>
+                }
+
+                @if (!string.IsNullOrEmpty(Model.ShortDescription))
+                {
+                    <div class="mb-4 p-3 bg-light border-left border-red">
+                        <h5 class="fw-bold">Açýklama</h5>
+                        <p class="mb-0">@Model.ShortDescription</p>
+                    </div>
+                }
+
+                <div class="d-grid gap-2 d-md-flex justify-content-center">
+                    <a asp-area="" asp-controller="Home" asp-action="Products" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-2"></i>Ürünlere Dön
+                    </a>
+                    <a asp-area="" asp-controller="Home" asp-action="Index" class="btn btn-outline-primary">
+                        <i class="bi bi-house me-2"></i>Ana Sayfa
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.Description))
+        {
+            <div class="row mb-5">
+                <div class="col-12">
+                    <div class="product-description-section p-4 bg-light border rounded-3">
+                        <h3 class="fw-bold mb-3 text-center text-uppercase">
+                            <i class="bi bi-file-text text-red me-2"></i>Detaylý Açýklama
+                        </h3>
+                        <div class="product-description-container px-3">
+                            @Html.Raw(Model.Description)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <script>
+        function changeMainImage(thumbnail) {
+            const mainImage = document.getElementById('mainImage');
+            mainImage.src = thumbnail.src;
+            document.querySelectorAll('.thumbnail-img').forEach(img => {
+                img.classList.remove('active');
+            });
+            thumbnail.classList.add('active');
+        }
+    </script>
+}

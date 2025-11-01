@@ -1,0 +1,100 @@
+@model IEnumerable<ArmelTrade.Application.DTOs.Admin.AdminUserDto>
+
+@{
+    ViewData["Title"] = "Kullanýcý Yönetimi";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Kullanýcýlar</h2>
+    <a asp-action="Register" class="btn btn-primary">
+        <i class="fas fa-user-plus me-2"></i>Yeni Kullanýcý
+    </a>
+</div>
+
+<div class="card shadow">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Ad Soyad</th>
+                        <th>E-posta</th>
+                        <th>Kayýt Tarihi</th>
+                        <th>Son Giriþ</th>
+                        <th>Durum</th>
+                        <th class="text-end">Ýþlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var user in Model)
+                    {
+                        <tr>
+                            <td>
+                                <strong>@user.FullName</strong>
+                            </td>
+                            <td>
+                                <i class="fas fa-envelope me-2 text-muted"></i>@user.Email
+                            </td>
+                            <td>
+                                <small class="text-muted">
+                                    @user.CreatedAt.ToString("dd.MM.yyyy HH:mm")
+                                </small>
+                            </td>
+                            <td>
+                                @if (user.LastLoginAt.HasValue)
+                                {
+                                    <small class="text-muted">
+                                        @user.LastLoginAt.Value.ToString("dd.MM.yyyy HH:mm")
+                                    </small>
+                                }
+                                else
+                                {
+                                    <small class="text-muted">Hiç giriþ yapmadý</small>
+                                }
+                            </td>
+                            <td>
+                                @if (user.IsActive)
+                                {
+                                    <span class="badge bg-success">Aktif</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Pasif</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <div class="btn-group" role="group">
+                                    @if (user.IsActive)
+                                    {
+                                        <form asp-action="DeactivateUser" asp-route-userId="@user.Id" method="post" class="d-inline">
+                                            <button type="submit" class="btn btn-sm btn-warning" title="Devre Dýþý Býrak"
+                                                    onclick="return confirm('Bu kullanýcýyý devre dýþý býrakmak istediðinizden emin misiniz?')">
+                                                <i class="fas fa-user-slash"></i>
+                                            </button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <form asp-action="ActivateUser" asp-route-userId="@user.Id" method="post" class="d-inline">
+                                            <button type="submit" class="btn btn-sm btn-success" title="Aktif Et">
+                                                <i class="fas fa-user-check"></i>
+                                            </button>
+                                        </form>
+                                    }
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle me-2"></i>
+                Henüz kullanýcý eklenmemiþ.
+            </div>
+        }
+    </div>
+</div>

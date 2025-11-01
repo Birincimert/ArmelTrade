@@ -1,0 +1,96 @@
+@model ArmelTrade.Application.DTOs.Admin.SubCategoryDto
+
+@{
+    ViewData["Title"] = "Yeni Alt Kategori";
+}
+
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card shadow">
+            <div class="card-header">
+                <h4 class="mb-0">@ViewData["Title"]</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post" class="needs-validation">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="CategoryId" class="form-label">Kategori</label>
+                        <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.Categories">
+                            <option value="">Kategori Seçin</option>
+                        </select>
+                        <span asp-validation-for="CategoryId" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label">Alt Kategori Adý</label>
+                        <input asp-for="Name" id="subCategoryName" class="form-control" placeholder="Alt kategori adýný giriniz (örn: Yumuþak Kapanýr Sürgüler)" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                        <small class="form-text text-success d-block mt-2">
+                            <i class="fas fa-info-circle"></i> Adý yazarken otomatik olarak URL dostu isim oluþacaktýr.
+                        </small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Slug" class="form-label">Slug (URL Dostu Ad)</label>
+                        <input asp-for="Slug" id="subCategorySlug" class="form-control" readonly style="background-color: #f8f9fa;" />
+                        <span asp-validation-for="Slug" class="text-danger"></span>
+                        <small class="form-text text-muted">
+                            <i class="fas fa-lock"></i> Otomatik olarak oluþturulur.
+                        </small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label">Açýklama</label>
+                        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="DisplayOrder" class="form-label">Sýra</label>
+                        <input asp-for="DisplayOrder" class="form-control" />
+                        <span asp-validation-for="DisplayOrder" class="text-danger"></span>
+                        <small class="form-text text-muted">Küçük sayý önce gösterilir.</small>
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        <input asp-for="IsActive" class="form-check-input" />
+                        <label asp-for="IsActive" class="form-check-label"></label>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left me-2"></i>Geri
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>Kaydet
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Alt kategori adýndan otomatik slug oluþtur
+        $(document).ready(function() {
+            $('#subCategoryName').on('keyup', function() {
+                var text = $(this).val();
+                var slug = text
+                    .toLowerCase()
+                    .replace(/ð/g, 'g')
+                    .replace(/ü/g, 'u')
+                    .replace(/þ/g, 's')
+                    .replace(/ý/g, 'i')
+                    .replace(/ö/g, 'o')
+                    .replace(/ç/g, 'c')
+                    .replace(/[^a-z0-9]+/g, '-')
+                    .replace(/^-+|-+$/g, '');
+                $('#subCategorySlug').val(slug);
+            });
+        });
+    </script>
+}

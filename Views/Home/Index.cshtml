@@ -1,0 +1,103 @@
+@model IEnumerable<ArmelTrade.Application.DTOs.ProductListDto>
+
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<section class="hero-section text-white text-center py-5 rounded mb-4">
+    <div class="container position-relative" style="z-index: 1;">
+        <h1 class="display-4 fw-bold mb-3">ArmelTrade'e Hoþ Geldiniz</h1>
+        <p class="lead mb-4">Kaliteli Mobilya Aksesuarlarý ve Dýþ Ticaret Çözümleri</p>
+        <a asp-area="" asp-controller="Home" asp-action="Products" class="btn btn-light btn-lg mt-3">
+            <i class="bi bi-box-seam"></i> Tüm Ürünleri Ýncele
+        </a>
+    </div>
+</section>
+
+<section class="featured-products">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold">
+                <i class="bi bi-star-fill text-warning"></i> Öne Çýkan Ürünler
+            </h2>
+            <a asp-area="" asp-controller="Home" asp-action="Products" class="btn btn-outline-primary">
+                Tümünü Gör <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="row g-4">
+                @foreach (var product in Model)
+                {
+                    <div class="col-lg-3 col-md-4 col-sm-6">
+                        <div class="card h-100 product-card shadow-sm border-0">
+                            <div class="position-relative overflow-hidden" style="height: 250px; background: #f8f9fa;">
+                                @if (!string.IsNullOrEmpty(product.PrimaryImagePath))
+                                {
+                                    <img src="@product.PrimaryImagePath" 
+                                         class="card-img-top w-100 h-100" 
+                                         alt="@product.Name"
+                                         style="object-fit: cover;"
+                                         onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'d-flex align-items-center justify-content-center h-100\'><i class=\'bi bi-image text-muted\' style=\'font-size: 4rem;\'></i></div>';">
+                                }
+                                else
+                                {
+                                    <div class="d-flex align-items-center justify-content-center h-100">
+                                        <i class="bi bi-image text-muted" style="font-size: 4rem;"></i>
+                                    </div>
+                                }
+                                <span class="position-absolute top-0 start-0 badge bg-warning text-dark m-2">
+                                    <i class="bi bi-star-fill"></i> Öne Çýkan
+                                </span>
+                            </div>
+                            <div class="card-body d-flex flex-column p-3">
+                                <span class="badge bg-primary align-self-start mb-2">@product.CategoryName</span>
+                                <h5 class="card-title fw-bold">@product.Name</h5>
+                                <p class="card-text text-muted small flex-grow-1">@product.ShortDescription</p>
+                                <a asp-area="" asp-controller="Home" asp-action="ProductDetail" asp-route-id="@product.Id" 
+                                   class="btn btn-primary w-100 mt-2">
+                                    <i class="bi bi-eye"></i> Detaylý Ýncele
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info text-center" role="alert">
+                <i class="bi bi-info-circle"></i> Henüz öne çýkan ürün bulunmamaktadýr.
+            </div>
+        }
+    </div>
+</section>
+
+<section class="info-section mt-5 py-5 rounded">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-4 mb-3">
+                <div class="p-4">
+                    <i class="bi bi-truck display-3 text-primary mb-3"></i>
+                    <h4 class="fw-bold">Hýzlý Teslimat</h4>
+                    <p class="text-muted">Tüm sipariþlerinizde güvenli ve hýzlý teslimat</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="p-4">
+                    <i class="bi bi-shield-check display-3 text-success mb-3"></i>
+                    <h4 class="fw-bold">Kalite Garantisi</h4>
+                    <p class="text-muted">Tüm ürünlerimizde %100 kalite garantisi</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="p-4">
+                    <i class="bi bi-headset display-3 text-info mb-3"></i>
+                    <h4 class="fw-bold">7/24 Destek</h4>
+                    <p class="text-muted">Müþteri hizmetlerimiz her zaman yanýnýzda</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

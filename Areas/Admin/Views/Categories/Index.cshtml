@@ -1,0 +1,106 @@
+@model IEnumerable<ArmelTrade.Application.DTOs.Admin.CategoryDto>
+
+@{
+    ViewData["Title"] = "Kategoriler";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Kategoriler</h2>
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="fas fa-plus me-2"></i>Yeni Kategori
+    </a>
+</div>
+
+<div class="card shadow">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Sýra</th>
+                        <th>Kategori Adý</th>
+                        <th>Slug</th>
+                        <th>Alt Kategori</th>
+                        <th>Ürün</th>
+                        <th>Durum</th>
+                        <th class="text-end">Ýþlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var category in Model)
+                    {
+                        <tr>
+                            <td>@category.DisplayOrder</td>
+                            <td>
+                                <strong>@category.Name</strong>
+                                @if (!string.IsNullOrEmpty(category.Description))
+                                {
+                                    <br /><small class="text-muted">@category.Description</small>
+                                }
+                            </td>
+                            <td><code>@category.Slug</code></td>
+                            <td>
+                                <span class="badge bg-info">@category.SubCategoryCount</span>
+                            </td>
+                            <td>
+                                <span class="badge bg-secondary">@category.ProductCount</span>
+                            </td>
+                            <td>
+                                @if (category.IsActive)
+                                {
+                                    <span class="badge bg-success">Aktif</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">Pasif</span>
+                                }
+                            </td>
+                            <td class="text-end">
+                                <div class="btn-group" role="group">
+                                    <a asp-action="Edit" asp-route-id="@category.Id" class="btn btn-sm btn-warning" title="Düzenle">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <a asp-area="Admin" asp-controller="SubCategories" asp-action="Index" asp-route-categoryId="@category.Id" 
+                                       class="btn btn-sm btn-info" title="Alt Kategoriler">
+                                        <i class="fas fa-folder-open"></i>
+                                    </a>
+                                    @if (category.IsActive)
+                                    {
+                                        <form asp-action="Deactivate" asp-route-id="@category.Id" method="post" class="d-inline">
+                                            <button type="submit" class="btn btn-sm btn-secondary" title="Pasif Yap" 
+                                                    onclick="return confirm('Bu kategoriyi pasif yapmak istediðinizden emin misiniz?')">
+                                                <i class="fas fa-eye-slash"></i>
+                                            </button>
+                                        </form>
+                                    }
+                                    else
+                                    {
+                                        <form asp-action="Activate" asp-route-id="@category.Id" method="post" class="d-inline">
+                                            <button type="submit" class="btn btn-sm btn-success" title="Aktif Yap">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </form>
+                                    }
+                                    <form asp-action="Delete" asp-route-id="@category.Id" method="post" class="d-inline">
+                                        <button type="submit" class="btn btn-sm btn-danger" title="Sil"
+                                                onclick="return confirm('Bu kategoriyi silmek istediðinizden emin misiniz? Alt kategoriler ve ürünler varsa silinemez!')">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle me-2"></i>
+                Henüz kategori eklenmemiþ. Hemen bir kategori ekleyerek baþlayýn!
+            </div>
+        }
+    </div>
+</div>

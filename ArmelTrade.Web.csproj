@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="ArmelTrade.Application\**" />
+    <Compile Remove="ArmelTrade.Domain\**" />
+    <Compile Remove="ArmelTrade.Infrastructure\**" />
+    <Content Remove="ArmelTrade.Application\**" />
+    <Content Remove="ArmelTrade.Domain\**" />
+    <Content Remove="ArmelTrade.Infrastructure\**" />
+    <EmbeddedResource Remove="ArmelTrade.Application\**" />
+    <EmbeddedResource Remove="ArmelTrade.Domain\**" />
+    <EmbeddedResource Remove="ArmelTrade.Infrastructure\**" />
+    <None Remove="ArmelTrade.Application\**" />
+    <None Remove="ArmelTrade.Domain\**" />
+    <None Remove="ArmelTrade.Infrastructure\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="ArmelTrade.Application\ArmelTrade.Application.csproj" />
+    <ProjectReference Include="ArmelTrade.Infrastructure\ArmelTrade.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Resources\Views\Shared\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.10">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+</Project>
