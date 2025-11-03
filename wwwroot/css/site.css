@@ -189,7 +189,7 @@ body {
     border: 2px solid var(--red-primary);
     box-shadow: 0 15px 50px rgba(0,0,0,0.15);
     padding: 0;
-    min-width: 400px;
+    min-width: 500px;
     opacity: 0;
     visibility: hidden;
     margin-top: 0.5rem;
@@ -205,6 +205,8 @@ body {
 
 .mega-dropdown-inner {
     padding: 1rem 0rem 0.25rem 1rem;
+    word-wrap: break-word;
+    word-break: break-word;
 }
 
 .mega-dropdown-header {

@@ -184,31 +184,14 @@ namespace ArmelTrade.Areas.Admin.Controllers
                 fileName = $"{Guid.NewGuid()}{Path.GetExtension(file.FileName)}";
                 var fullPath = Path.Combine(uploadPath, fileName);
 
-                // DEBUG LOG
-                Console.WriteLine($"[UPLOAD DEBUG] FileName: {fileName}");
-                Console.WriteLine($"[UPLOAD DEBUG] FullPath: {fullPath}");
-
                 // Fiziksel dosyayý kaydet
                 using (var stream = new FileStream(fullPath, FileMode.Create))
                 {
                     await file.CopyToAsync(stream);
                 }
 
-                // Dosyanýn kaydedildiðini doðrula
-                if (System.IO.File.Exists(fullPath))
-                {
-                    Console.WriteLine($"[UPLOAD DEBUG] File saved successfully! Size: {new FileInfo(fullPath).Length} bytes");
-                }
-                else
-                {
-                    throw new Exception("Dosya kaydedilemedi!");
-                }
-
                 // 2. DOMAIN LOGÝC (Service'de - fileName controller'dan geliyor)
                 var imageId = await _imageService.UploadProductImageAsync(id, fileName, altText, isPrimary);
-                
-                Console.WriteLine($"[UPLOAD DEBUG] Image saved to DB with ID: {imageId}");
-                Console.WriteLine($"[UPLOAD DEBUG] Expected path in DB: /uploads/products/{fileName}");
                 
                 TempData["SuccessMessage"] = $"Görsel baþarýyla yüklendi: {fileName}";
             }
@@ -216,15 +199,12 @@ namespace ArmelTrade.Areas.Admin.Controllers
             {
                 // Business rule hatasý
                 TempData["ErrorMessage"] = ex.Message;
-                Console.WriteLine($"[UPLOAD ERROR] Business rule: {ex.Message}");
             }
             catch (Exception ex)
             {
                 // Genel hata
                 TempData["ErrorMessage"] = $"Görsel yüklenirken hata oluþtu: {ex.Message}";
-                Console.WriteLine($"[UPLOAD ERROR] Exception: {ex.Message}");
-                Console.WriteLine($"[UPLOAD ERROR] StackTrace: {ex.StackTrace}");
-                
+
                 // Eðer dosya kaydedildiyse ama DB'ye yazýlamadýysa, dosyayý sil
                 if (!string.IsNullOrEmpty(fileName))
                 {
@@ -233,7 +213,6 @@ namespace ArmelTrade.Areas.Admin.Controllers
                     if (System.IO.File.Exists(fullPath))
                     {
                         System.IO.File.Delete(fullPath);
-                        Console.WriteLine($"[UPLOAD ERROR] Orphan file deleted: {fileName}");
                     }
                 }
             }

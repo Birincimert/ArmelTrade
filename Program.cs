@@ -1,4 +1,4 @@
-using ArmelTrade.Application.Services;
+ï»¿using ArmelTrade.Application.Services;
 using ArmelTrade.Application.Services.Admin;
 using ArmelTrade.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
@@ -8,19 +8,32 @@ using AutoMapper;
 using ArmelTrade.Application.Mappers;
 using ArmelTrade.Domain.Entities;
 using Microsoft.AspNetCore.Identity;
-using ArmelTrade.Services; // YENÝ - Localization için
+using ArmelTrade.Services; // YENÄ° - Localization iÃ§in
 
 var builder = WebApplication.CreateBuilder(args);
 
-// --- 1. CONFIGURATION SERVICES (SERVÝS TANIMLAMALARI) ---
+// --- 1. CONFIGURATION SERVICES (SERVÄ°S TANIMLAMALARI) ---
 
-// SQLite Baðlantý String'i: Veritabaný dosyasýný projenin kökünde oluþturur.
+// SQLite BaÄŸlantÄ± String'i: VeritabanÄ± dosyasÄ±nÄ± projenin kÃ¶kÃ¼nde oluÅŸturur.
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
                      ?? "Data Source=ArmelTrade.db";
 
 // DBContext'i servislere ekleme
 builder.Services.AddDbContext<ArmelTradeDbContext>(options =>
-    options.UseSqlite(connectionString, b => b.MigrationsAssembly(typeof(ArmelTradeDbContext).Assembly.FullName)));
+{
+    if (builder.Environment.IsProduction())
+    {
+        // Production'da SQL Server kullan
+        options.UseSqlServer(connectionString,
+            b => b.MigrationsAssembly(typeof(ArmelTradeDbContext).Assembly.FullName));
+    }
+    else
+    {
+        // Development'da SQLite kullan
+        options.UseSqlite(connectionString,
+            b => b.MigrationsAssembly(typeof(ArmelTradeDbContext).Assembly.FullName));
+    }
+});
 
 // Identity Configuration - DDD Uyumlu
 builder.Services.AddIdentity<AdminUser, IdentityRole>(options =>
@@ -39,7 +52,7 @@ builder.Services.AddIdentity<AdminUser, IdentityRole>(options =>
 
     // User settings
     options.User.RequireUniqueEmail = true;
-    options.SignIn.RequireConfirmedEmail = false; // Admin için email confirmation gerekli deðil
+    options.SignIn.RequireConfirmedEmail = false; // Admin iÃ§in email confirmation gerekli deÄŸil
 })
 .AddEntityFrameworkStores<ArmelTradeDbContext>()
 .AddDefaultTokenProviders();
@@ -56,13 +69,13 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
 });
 
-// HttpContextAccessor - Authentication ve Localization için gerekli
+// HttpContextAccessor - Authentication ve Localization iÃ§in gerekli
 builder.Services.AddHttpContextAccessor();
 
-// --- YENÝ: JSON Localization Service ---
+// --- YENÄ°: JSON Localization Service ---
 builder.Services.AddSingleton<IJsonLocalizationService, JsonLocalizationService>();
 
-// Session için (dil tercihini saklamak için)
+// Session iÃ§in (dil tercihini saklamak iÃ§in)
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>
 {
@@ -71,9 +84,9 @@ builder.Services.AddSession(options =>
     options.Cookie.IsEssential = true;
 });
 
-// --- ÖNEMLÝ: DI (BAÐIMLILIK ENJEKSÝYONU) KAYITLARI ---
+// --- Ã–NEMLÄ°: DI (BAÄžIMLILIK ENJEKSÄ°YONU) KAYITLARI ---
 
-// 1. AutoMapper'ý kurma (Diðer servislerden önce olmalý!)
+// 1. AutoMapper'Ä± kurma (DiÄŸer servislerden Ã¶nce olmalÄ±!)
 builder.Services.AddAutoMapper(typeof(MappingProfile).Assembly);
 
 // 2. Repositories - Infrastructure Layer
@@ -96,7 +109,7 @@ builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
 
 // Razor Pages ve Controller hizmetlerini ekleme
 builder.Services.AddControllersWithViews();
-builder.Services.AddRazorPages(); // Admin paneli için Razor Pages desteði
+builder.Services.AddRazorPages(); // Admin paneli iÃ§in Razor Pages desteÄŸi
 
 // --- 2. BUILD AND RUN ---
 
@@ -108,12 +121,14 @@ using (var scope = app.Services.CreateScope())
     var services = scope.ServiceProvider;
     try
     {
-        await InitializeDatabase(services);
+        // âœ… Configuration'Ä± burada alÄ±yoruz
+        var configuration = services.GetRequiredService<IConfiguration>();
+        await InitializeDatabase(services, configuration);
     }
     catch (Exception ex)
     {
         var logger = services.GetRequiredService<ILogger<Program>>();
-        logger.LogError(ex, "Veritabaný baþlatýlýrken bir hata oluþtu.");
+        logger.LogError(ex, "VeritabanÄ± baÅŸlatÄ±lÄ±rken bir hata oluÅŸtu.");
     }
 }
 
@@ -122,12 +137,28 @@ if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
+
+    // Security Headers
+    app.Use(async (context, next) =>
+    {
+        context.Response.Headers.Add("X-Content-Type-Options", "nosniff");
+        context.Response.Headers.Add("X-Frame-Options", "DENY");
+        context.Response.Headers.Add("X-XSS-Protection", "1; mode=block");
+        context.Response.Headers.Add("Referrer-Policy", "strict-origin-when-cross-origin");
+        await next();
+    });
+}
+else
+{
+    app.UseDeveloperExceptionPage();
 }
 
+// HTTPS yÃ¶nlendirmesi her ortamda
 app.UseHttpsRedirection();
+
 app.UseStaticFiles();
 
-// YENÝ: Session middleware (UseRouting öncesinde)
+// YENÄ°: Session middleware (UseRouting Ã¶ncesinde)
 app.UseSession();
 
 app.UseRouting();
@@ -136,7 +167,7 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 
-// ÖNEMLÝ: Route sýralamasý düzeltildi - Admin önce gelmeli!
+// Ã–NEMLÄ°: Route sÄ±ralamasÄ± dÃ¼zeltildi - Admin Ã¶nce gelmeli!
 app.MapControllerRoute(
     name: "adminArea",
     pattern: "Admin/{controller=Dashboard}/{action=Index}/{id?}",
@@ -146,28 +177,31 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
-app.MapRazorPages(); // Razor Pages route'larýný aktif et
+app.MapRazorPages(); // Razor Pages route'larÄ±nÄ± aktif et
 
 app.Run();
 
 // Database Initialization Helper
-static async Task InitializeDatabase(IServiceProvider serviceProvider)
+// âœ… Configuration parametresi eklendi
+static async Task InitializeDatabase(IServiceProvider serviceProvider, IConfiguration configuration)
 {
     var context = serviceProvider.GetRequiredService<ArmelTradeDbContext>();
     var userManager = serviceProvider.GetRequiredService<UserManager<AdminUser>>();
     var roleManager = serviceProvider.GetRequiredService<RoleManager<IdentityRole>>();
 
-    // Veritabanýný oluþtur veya güncelle
+    // VeritabanÄ±nÄ± oluÅŸtur veya gÃ¼ncelle
     await context.Database.MigrateAsync();
 
-    // Admin rolünü oluþtur
+    // Admin rolÃ¼nÃ¼ oluÅŸtur
     if (!await roleManager.RoleExistsAsync("Admin"))
     {
         await roleManager.CreateAsync(new IdentityRole("Admin"));
     }
 
-    // Varsayýlan admin kullanýcýsýný oluþtur (sadece ilk çalýþtýrmada)
+    // VarsayÄ±lan admin kullanÄ±cÄ±sÄ±nÄ± oluÅŸtur (sadece ilk Ã§alÄ±ÅŸtÄ±rmada)
     var adminEmail = "admin@armeltrade.com";
+    // âœ… Configuration'dan ÅŸifreyi alÄ±yoruz
+    var adminPassword = configuration["AdminCredentials:Password"] ?? "Admin123!";
     if (await userManager.FindByEmailAsync(adminEmail) == null)
     {
         var adminUser = new AdminUser
@@ -180,7 +214,7 @@ static async Task InitializeDatabase(IServiceProvider serviceProvider)
             IsActive = true
         };
 
-        var result = await userManager.CreateAsync(adminUser, "Admin123!");
+        var result = await userManager.CreateAsync(adminUser, adminPassword);
         if (result.Succeeded)
         {
             await userManager.AddToRoleAsync(adminUser, "Admin");
