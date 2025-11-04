@@ -14,24 +14,38 @@ var builder = WebApplication.CreateBuilder(args);
 
 // --- 1. CONFIGURATION SERVICES (SERVİS TANIMLAMALARI) ---
 
-// SQLite Bağlantı String'i: Veritabanı dosyasını projenin kökünde oluşturur.
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
-                     ?? "Data Source=ArmelTrade.db";
+                     ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 
 // DBContext'i servislere ekleme
 builder.Services.AddDbContext<ArmelTradeDbContext>(options =>
 {
     if (builder.Environment.IsProduction())
     {
-        // Production'da SQL Server kullan
-        options.UseSqlServer(connectionString,
-            b => b.MigrationsAssembly(typeof(ArmelTradeDbContext).Assembly.FullName));
+        // Production'da MySQL kullan (Pomelo provider)
+        var serverVersion = new MySqlServerVersion(new Version(8, 0, 35));
+        options.UseMySql(connectionString, serverVersion,
+            mysqlOptions =>
+            {
+                mysqlOptions.MigrationsAssembly(typeof(ArmelTradeDbContext).Assembly.FullName);
+                mysqlOptions.EnableRetryOnFailure(
+                    maxRetryCount: 5,
+                    maxRetryDelay: TimeSpan.FromSeconds(30),
+                    errorNumbersToAdd: null);
+            });
     }
     else
     {
-        // Development'da SQLite kullan
-        options.UseSqlite(connectionString,
-            b => b.MigrationsAssembly(typeof(ArmelTradeDbContext).Assembly.FullName));
+        // Development'da SQL Server kullan (SSMS)
+        options.UseSqlServer(connectionString,
+            sqlServerOptions =>
+            {
+                sqlServerOptions.MigrationsAssembly(typeof(ArmelTradeDbContext).Assembly.FullName);
+                sqlServerOptions.EnableRetryOnFailure(
+                    maxRetryCount: 3,
+                    maxRetryDelay: TimeSpan.FromSeconds(10),
+                    errorNumbersToAdd: null);
+            });
     }
 });
 
@@ -145,6 +159,10 @@ if (!app.Environment.IsDevelopment())
         context.Response.Headers.Add("X-Frame-Options", "DENY");
         context.Response.Headers.Add("X-XSS-Protection", "1; mode=block");
         context.Response.Headers.Add("Referrer-Policy", "strict-origin-when-cross-origin");
+
+        // UTF-8 encoding zorla
+        context.Response.Headers["Content-Type"] = "text/html; charset=utf-8";
+
         await next();
     });
 }

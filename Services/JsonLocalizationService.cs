@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.Json;
 
 namespace ArmelTrade.Services
@@ -50,7 +51,8 @@ namespace ArmelTrade.Services
                 var filePath = Path.Combine(_env.WebRootPath, "locales", $"{culture}.json");
                 if (File.Exists(filePath))
                 {
-                    var json = File.ReadAllText(filePath);
+                    //UTF-8 encoding ile oku
+                    var json = File.ReadAllText(filePath, Encoding.UTF8);
                     var translations = JsonSerializer.Deserialize<Dictionary<string, object>>(json);
                     if (translations != null)
                     {

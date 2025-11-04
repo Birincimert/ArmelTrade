@@ -9,7 +9,14 @@ $(document).ready(function () {
     const searchForm = $('#searchForm');
     let searchTimeout;
 
-    // ? SORUN 4 ÇÖZÜMÜ: AJAX Arama Önerileri
+    // Localization deðerlerini al
+    const loc = window.AppLocalization || {
+        searchNoResults: 'No results found',
+        searchError: 'An error occurred',
+        searchViewAll: 'View all results'
+    };
+
+    // AJAX Arama önerileri
     searchInput.on('keyup', function () {
         const query = $(this).val().trim();
 
@@ -31,11 +38,13 @@ $(document).ready(function () {
                     if (data.length > 0) {
                         displaySuggestions(data);
                     } else {
-                        suggestionsContainer.html('<div class="p-3 text-center text-muted">Ürün bulunamadý</div>').show();
+                        // Localized mesaj
+                        suggestionsContainer.html(`<div class="p-3 text-center text-muted">${loc.searchNoResults}</div>`).show();
                     }
                 },
                 error: function () {
-                    suggestionsContainer.html('<div class="p-3 text-center text-danger">Arama sýrasýnda hata oluþtu</div>').show();
+                    // Localized hata mesajý
+                    suggestionsContainer.html(`<div class="p-3 text-center text-danger">${loc.searchError}</div>`).show();
                 }
             });
         }, 300);
@@ -62,13 +71,13 @@ $(document).ready(function () {
             `;
         });
 
-        // "Tümünü Gör" linki
+        // "Tümünü Gör" linki - localized
         const query = searchInput.val().trim();
         html += `
             <div class="p-2 text-center border-top">
                 <a href="/Home/SearchResults?q=${encodeURIComponent(query)}" 
                    class="btn btn-sm btn-outline-primary w-100">
-                    <i class="bi bi-arrow-right me-1"></i> See all results (${products.length})
+                    <i class="bi bi-arrow-right me-1"></i> ${loc.searchViewAll} (${products.length})
                 </a>
             </div>
         `;
@@ -100,9 +109,3 @@ $(document).ready(function () {
         }
     });
 });
-
-/* ===================================
-   SEARCH STYLES (Runtime)
-   =================================== */
-
-// Zaten CSS'de tanýmlanmýþ, JavaScript'te dinamik stil eklemesi gerekirse buraya yazýlýr

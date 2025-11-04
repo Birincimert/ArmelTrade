@@ -13,6 +13,17 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="icon" type="image/x-icon" href="~/favicon.ico">
+
+    <!-- Localization for JavaScript -->
+    <script>
+        window.AppLocalization = {
+            currentCulture: '@Localizer.CurrentCulture',
+            searchNoResults: '@Localizer.GetString("search.noResults")',
+            searchError: '@Html.Raw(Localizer.GetString("common.error"))',
+            searchViewAll: '@Localizer.GetString("searchResults.allProducts")'
+        };
+    </script>
+
 </head>
 <body>
     <div class="top-bar p-2">
@@ -126,12 +137,13 @@
                     <h5 class="fw-bold">@Localizer.GetString("footer.contactInfo")</h5>
                     <p class="small mb-1"><i class="bi bi-telephone-fill"></i> +90 544 975 34 94</p>
                     <p class="small mb-1"><i class="bi bi-envelope-fill"></i> info@armeltrade.com</p>
-                    <p class="small"><i class="bi bi-geo-alt-fill"></i> Ýstanbul, Türkiye</p>
+                    <p class="small"><i class="bi bi-geo-alt-fill"></i> @Localizer.GetString("contact.location")</p>
                 </div>
             </div>
             <hr class="bg-white" />
             <div class="text-center">
                 <p class="mb-0 small">&copy; @DateTime.Now.Year ArmelTrade - @Localizer.GetString("footer.allRightsReserved")</p>
+                <p class="pt-3"> This site made by <a href="https://www.linkedin.com/in/birincimert" class="fw-bold" target="_blank">Mert Yýlmaz Birinci </a> </p>
             </div>
         </div>
     </footer>

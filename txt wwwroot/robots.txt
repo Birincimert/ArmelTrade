@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /Admin/
-
-Sitemap: https://www.armeltrade.com/sitemap.xml

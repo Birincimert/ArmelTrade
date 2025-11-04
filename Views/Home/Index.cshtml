@@ -14,6 +14,76 @@
     </div>
 </section>
 
+<!-- Localized Slider -->
+<section class="slider-section mb-5">
+    <div class="container">
+        <div id="additionalSlider" class="carousel slide shadow-lg" data-bs-ride="carousel" data-bs-interval="3500">
+
+            <!-- Indicators -->
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#additionalSlider" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#additionalSlider" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#additionalSlider" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                <button type="button" data-bs-target="#additionalSlider" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                <button type="button" data-bs-target="#additionalSlider" data-bs-slide-to="4" aria-label="Slide 5"></button>
+            </div>
+
+            <!-- Slides -->
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="/images/slider-1.jpg" class="d-block w-100" alt="@Localizer.GetString("slider.slide1Title")">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5 class="fw-bold">@Localizer.GetString("slider.slide1Title")</h5>
+                        <p>@Localizer.GetString("slider.slide1Desc")</p>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <img src="/images/slider-3.jpg" class="d-block w-100" alt="@Localizer.GetString("slider.slide2Title")">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5 class="fw-bold">@Localizer.GetString("slider.slide2Title")</h5>
+                        <p>@Localizer.GetString("slider.slide2Desc")</p>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <img src="/images/slider-4.jpg" class="d-block w-100" alt="@Localizer.GetString("slider.slide3Title")">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5 class="fw-bold">@Localizer.GetString("slider.slide3Title")</h5>
+                        <p>@Localizer.GetString("slider.slide3Desc")</p>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <img src="/images/slider-2.jpg" class="d-block w-100" alt="@Localizer.GetString("slider.slide4Title")">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5 class="fw-bold">@Localizer.GetString("slider.slide4Title")</h5>
+                        <p>@Localizer.GetString("slider.slide4Desc")</p>
+                    </div>
+                </div>
+
+                <div class="carousel-item">
+                    <img src="/images/slider-5.jpg" class="d-block w-100" alt="@Localizer.GetString("slider.slide5Title")">
+                    <div class="carousel-caption d-none d-md-block">
+                        <h5 class="fw-bold">@Localizer.GetString("slider.slide5Title")</h5>
+                        <p>@Localizer.GetString("slider.slide5Desc")</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#additionalSlider" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">@Localizer.GetString("slider.previous")</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#additionalSlider" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">@Localizer.GetString("slider.next")</span>
+            </button>
+        </div>
+    </div>
+</section>
+
 <section class="featured-products">
     <div class="container">
         <div class="d-flex justify-content-between align-items-center mb-4">
