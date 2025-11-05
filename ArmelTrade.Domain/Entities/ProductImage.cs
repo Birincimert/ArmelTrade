@@ -12,10 +12,10 @@ namespace ArmelTrade.Domain.Entities
         public int Id { get; set; }
 
         // Görselin dosya yolu (wwwroot'taki)
-        public string FilePath { get; set; }
+        public string FilePath { get; set; } = string.Empty;
 
         // SEO ve Erişilebilirlik için Alt Metni
-        public string AltText { get; set; }
+        public string AltText { get; set; } = string.Empty;
 
         // Sıralama Önceliği (Hangi görsel önce gösterilecek)
         public int DisplayOrder { get; set; }
@@ -27,6 +27,6 @@ namespace ArmelTrade.Domain.Entities
         public int ProductId { get; set; }
 
         // Navigasyon Özelliği: Hangi ürüne ait olduğunu gösterir
-        public Product Product { get; set; }
+        public Product Product { get; set; } = null!;
     }
 }

@@ -12,10 +12,10 @@ namespace ArmelTrade.Domain.Entities
         public int Id { get; set; }
 
         // Kategori Adı
-        public string Name { get; set; }
+        public string Name { get; set; } = string.Empty;
 
         // URL Dostu İsim (Örn: surgu-sistemleri)
-        public string Slug { get; set; }
+        public string Slug { get; set; } = string.Empty;
 
         // Açıklama
         public string? Description { get; set; }

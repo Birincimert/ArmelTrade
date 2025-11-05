@@ -15,10 +15,10 @@ namespace ArmelTrade.Domain.Entities
         public int Id { get; set; }
 
         // Alt Kategori Adý
-        public string Name { get; set; }
+        public string Name { get; set; } = string.Empty;
 
         // URL Dostu Ýsim
-        public string Slug { get; set; }
+        public string Slug { get; set; } = string.Empty;
 
         // Açýklama
         public string? Description { get; set; }
@@ -33,7 +33,7 @@ namespace ArmelTrade.Domain.Entities
         public int CategoryId { get; set; }
 
         // Navigasyon Özelliði: Üst Kategori
-        public Category Category { get; set; }
+        public Category Category { get; set; } = null!;
 
         // Navigasyon Özelliði: Bu alt kategoriye ait ürünler
         public ICollection<Product> Products { get; set; } = new List<Product>();

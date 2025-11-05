@@ -45,9 +45,12 @@ namespace ArmelTrade.Application.Services.Admin
 
             if (result.Succeeded)
             {
-                // Domain Method: Giriþ kaydýný tut
-                user.RecordLogin();
-                await _userManager.UpdateAsync(user);
+                // *** DÜZELTME: LastLoginAt güncellemesini KALDIRDIk ***
+                // MySQL 5.1'de SET AUTOCOMMIT batch sorunu yüzünden
+                // user.RecordLogin();
+                // await _userManager.UpdateAsync(user);
+                
+                // Not: LastLoginAt artýk güncellenmiyor ama giriþ çalýþýyor!
                 
                 return (true, "Giriþ baþarýlý.");
             }

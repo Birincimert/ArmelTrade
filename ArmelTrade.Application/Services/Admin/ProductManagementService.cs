@@ -207,17 +207,17 @@ namespace ArmelTrade.Application.Services.Admin
         public async Task<bool> IsProductCodeUniqueAsync(string? productCode, int? excludeId = null)
         {
             if (string.IsNullOrWhiteSpace(productCode))
-                return true;
+                return await Task.FromResult(true);
 
             return !await _productRepository.ProductCodeExistsAsync(productCode, excludeId);
         }
 
         // Helper Methods
-        private async Task<ProductDto> MapToDtoAsync(Product product)
+        private Task<ProductDto> MapToDtoAsync(Product product)
         {
             var primaryImage = product.Images?.FirstOrDefault(i => i.IsPrimary);
-            
-            return new ProductDto
+
+            var dto = new ProductDto
             {
                 Id = product.Id,
                 Name = product.Name,
@@ -234,6 +234,8 @@ namespace ArmelTrade.Application.Services.Admin
                 ImageCount = product.Images?.Count ?? 0,
                 PrimaryImagePath = primaryImage?.FilePath
             };
+
+            return Task.FromResult(dto);
         }
     }
 }

@@ -12,13 +12,13 @@ namespace ArmelTrade.Domain.Entities
         public int Id { get; set; }
 
         // Ürünün görünen adı
-        public string Name { get; set; }
+        public string Name { get; set; } = string.Empty;
 
         // Ürünün kısa tanıtım metni
-        public string ShortDescription { get; set; }
+        public string ShortDescription { get; set; } = string.Empty;
 
         // Detaylı açıklama
-        public string Description { get; set; }
+        public string Description { get; set; } = string.Empty;
 
         // Ürün Kodu (SKU - Stock Keeping Unit)
         public string? ProductCode { get; set; }
@@ -38,8 +38,8 @@ namespace ArmelTrade.Domain.Entities
         // Alt Kategori bağlantısı (Foreign Key - Opsiyonel)
         public int? SubCategoryId { get; set; }
 
-        // Navigasyon Özelliği: Kategori nesnesine erişim
-        public Category Category { get; set; }
+        // Navigation properties - EF Core will set these
+        public Category Category { get; set; } = null!;
 
         // Navigasyon Özelliği: Alt Kategori nesnesine erişim
         public SubCategory? SubCategory { get; set; }

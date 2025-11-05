@@ -171,7 +171,7 @@ namespace ArmelTrade.Areas.Admin.Controllers
                 return RedirectToAction(nameof(EditImages), new { id });
             }
 
-            string fileName = null;
+            string? fileName = null;
             
             try
             {

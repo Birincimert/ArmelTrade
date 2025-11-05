@@ -59,7 +59,7 @@ namespace ArmelTrade.Application.Mappers
         }
 
         // Helper method - Expression tree'de kullanılamaz, direkt MapFrom'da kullanılır
-        private string GetMainImagePath(ICollection<ProductImage> images)
+        private string? GetMainImagePath(ICollection<ProductImage> images)
         {
             if (images == null || images.Count == 0)
                 return null;

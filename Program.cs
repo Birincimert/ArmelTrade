@@ -1,72 +1,73 @@
-﻿using ArmelTrade.Application.Services;
-using ArmelTrade.Application.Services.Admin;
-using ArmelTrade.Infrastructure.Data;
-using Microsoft.EntityFrameworkCore;
+﻿using ArmelTrade.Application.Mappers;
 using ArmelTrade.Application.Repositories;
-using ArmelTrade.Infrastructure.Repositories;
-using AutoMapper;
-using ArmelTrade.Application.Mappers;
+using ArmelTrade.Application.Services;
+using ArmelTrade.Application.Services.Admin;
 using ArmelTrade.Domain.Entities;
+using ArmelTrade.Infrastructure.Data;
+using ArmelTrade.Infrastructure.Repositories;
+using ArmelTrade.Services;
+using AutoMapper;
 using Microsoft.AspNetCore.Identity;
-using ArmelTrade.Services; // YENİ - Localization için
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// --- 1. CONFIGURATION SERVICES (SERVİS TANIMLAMALARI) ---
+// --- 1. CONFIGURATION SERVICES ---
 
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
-                     ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+                       ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 
-// DBContext'i servislere ekleme
+// DBContext - Dev: SQL Server, Prod: MySQL 5.1
 builder.Services.AddDbContext<ArmelTradeDbContext>(options =>
 {
     if (builder.Environment.IsProduction())
     {
-        // Production'da MySQL kullan (Pomelo provider)
-        var serverVersion = new MySqlServerVersion(new Version(8, 0, 35));
-        options.UseMySql(connectionString, serverVersion,
-            mysqlOptions =>
-            {
-                mysqlOptions.MigrationsAssembly(typeof(ArmelTradeDbContext).Assembly.FullName);
-                mysqlOptions.EnableRetryOnFailure(
-                    maxRetryCount: 5,
-                    maxRetryDelay: TimeSpan.FromSeconds(30),
-                    errorNumbersToAdd: null);
-            });
+        var serverVersion = new MySqlServerVersion(new Version(5, 1, 73));
+        
+        options.UseMySql(connectionString, serverVersion, mySql =>
+        {
+            mySql.MigrationsAssembly(typeof(ArmelTradeDbContext).Assembly.FullName);
+            mySql.CommandTimeout(120);
+            mySql.EnableStringComparisonTranslations();
+            
+            // UTF8 zorlamak için (Pomelo 8.0+)
+            // Eğer bu satır hata verirse yoruma alın
+            // mySql.CharSet(CharSet.Utf8);
+        });
+
+        options.EnableDetailedErrors(true);
     }
     else
     {
-        // Development'da SQL Server kullan (SSMS)
-        options.UseSqlServer(connectionString,
-            sqlServerOptions =>
-            {
-                sqlServerOptions.MigrationsAssembly(typeof(ArmelTradeDbContext).Assembly.FullName);
-                sqlServerOptions.EnableRetryOnFailure(
-                    maxRetryCount: 3,
-                    maxRetryDelay: TimeSpan.FromSeconds(10),
-                    errorNumbersToAdd: null);
-            });
+        options.UseSqlServer(connectionString, sqlServerOptions =>
+        {
+            sqlServerOptions.MigrationsAssembly(typeof(ArmelTradeDbContext).Assembly.FullName);
+            sqlServerOptions.EnableRetryOnFailure(
+                maxRetryCount: 5,
+                maxRetryDelay: TimeSpan.FromSeconds(30),
+                errorNumbersToAdd: null);
+        });
+        
+        options.EnableSensitiveDataLogging(true);
+        options.EnableDetailedErrors(true);
     }
 });
 
-// Identity Configuration - DDD Uyumlu
+// Identity Configuration
 builder.Services.AddIdentity<AdminUser, IdentityRole>(options =>
 {
-    // Password settings - Business Rules
     options.Password.RequireDigit = true;
     options.Password.RequireLowercase = true;
     options.Password.RequireUppercase = true;
     options.Password.RequireNonAlphanumeric = false;
     options.Password.RequiredLength = 6;
 
-    // Lockout settings
     options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
     options.Lockout.MaxFailedAccessAttempts = 5;
     options.Lockout.AllowedForNewUsers = true;
 
-    // User settings
     options.User.RequireUniqueEmail = true;
-    options.SignIn.RequireConfirmedEmail = false; // Admin için email confirmation gerekli değil
+    options.SignIn.RequireConfirmedEmail = false;
 })
 .AddEntityFrameworkStores<ArmelTradeDbContext>()
 .AddDefaultTokenProviders();
@@ -83,13 +84,9 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
 });
 
-// HttpContextAccessor - Authentication ve Localization için gerekli
 builder.Services.AddHttpContextAccessor();
-
-// --- YENİ: JSON Localization Service ---
 builder.Services.AddSingleton<IJsonLocalizationService, JsonLocalizationService>();
 
-// Session için (dil tercihini saklamak için)
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>
 {
@@ -98,46 +95,39 @@ builder.Services.AddSession(options =>
     options.Cookie.IsEssential = true;
 });
 
-// --- ÖNEMLİ: DI (BAĞIMLILIK ENJEKSİYONU) KAYITLARI ---
-
-// 1. AutoMapper'ı kurma (Diğer servislerden önce olmalı!)
+// AutoMapper
 builder.Services.AddAutoMapper(typeof(MappingProfile).Assembly);
 
-// 2. Repositories - Infrastructure Layer
+// Repositories
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
 builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 builder.Services.AddScoped<ISubCategoryRepository, SubCategoryRepository>();
 builder.Services.AddScoped<IProductImageRepository, ProductImageRepository>();
 
-// 3. Public Services - Application Layer
+// Services
 builder.Services.AddScoped<IProductService, ProductService>();
-
-// 4. Admin Management Services - Application Layer
 builder.Services.AddScoped<ICategoryManagementService, CategoryManagementService>();
 builder.Services.AddScoped<ISubCategoryManagementService, SubCategoryManagementService>();
 builder.Services.AddScoped<IProductManagementService, ProductManagementService>();
 builder.Services.AddScoped<IProductImageManagementService, ProductImageManagementService>();
-
-// 5. Authentication Service - Application Layer
 builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
 
-// Razor Pages ve Controller hizmetlerini ekleme
 builder.Services.AddControllersWithViews();
-builder.Services.AddRazorPages(); // Admin paneli için Razor Pages desteği
+builder.Services.AddRazorPages();
 
 // --- 2. BUILD AND RUN ---
 
 var app = builder.Build();
 
-// Initialize Database and Roles
+// Initialize Database
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
     try
     {
-        // ✅ Configuration'ı burada alıyoruz
         var configuration = services.GetRequiredService<IConfiguration>();
-        await InitializeDatabase(services, configuration);
+        var logger = services.GetRequiredService<ILogger<Program>>();
+        await InitializeDatabase(services, configuration, logger);
     }
     catch (Exception ex)
     {
@@ -146,23 +136,18 @@ using (var scope = app.Services.CreateScope())
     }
 }
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
 
-    // Security Headers
     app.Use(async (context, next) =>
     {
-        context.Response.Headers.Add("X-Content-Type-Options", "nosniff");
-        context.Response.Headers.Add("X-Frame-Options", "DENY");
-        context.Response.Headers.Add("X-XSS-Protection", "1; mode=block");
-        context.Response.Headers.Add("Referrer-Policy", "strict-origin-when-cross-origin");
-
-        // UTF-8 encoding zorla
+        context.Response.Headers.Append("X-Content-Type-Options", "nosniff");
+        context.Response.Headers.Append("X-Frame-Options", "DENY");
+        context.Response.Headers.Append("X-XSS-Protection", "1; mode=block");
+        context.Response.Headers.Append("Referrer-Policy", "strict-origin-when-cross-origin");
         context.Response.Headers["Content-Type"] = "text/html; charset=utf-8";
-
         await next();
     });
 }
@@ -171,21 +156,13 @@ else
     app.UseDeveloperExceptionPage();
 }
 
-// HTTPS yönlendirmesi her ortamda
 app.UseHttpsRedirection();
-
 app.UseStaticFiles();
-
-// YENİ: Session middleware (UseRouting öncesinde)
 app.UseSession();
-
 app.UseRouting();
-
-// Authentication & Authorization
 app.UseAuthentication();
 app.UseAuthorization();
 
-// ÖNEMLİ: Route sıralaması düzeltildi - Admin önce gelmeli!
 app.MapControllerRoute(
     name: "adminArea",
     pattern: "Admin/{controller=Dashboard}/{action=Index}/{id?}",
@@ -195,47 +172,34 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
-app.MapRazorPages(); // Razor Pages route'larını aktif et
+app.MapRazorPages();
 
 app.Run();
 
 // Database Initialization Helper
-// ✅ Configuration parametresi eklendi
-static async Task InitializeDatabase(IServiceProvider serviceProvider, IConfiguration configuration)
+// InitializeDatabase fonksiyonunu SADELEŞTIRIN:
+
+static async Task InitializeDatabase(IServiceProvider serviceProvider, IConfiguration configuration, ILogger logger)
 {
-    var context = serviceProvider.GetRequiredService<ArmelTradeDbContext>();
-    var userManager = serviceProvider.GetRequiredService<UserManager<AdminUser>>();
-    var roleManager = serviceProvider.GetRequiredService<RoleManager<IdentityRole>>();
-
-    // Veritabanını oluştur veya güncelle
-    await context.Database.MigrateAsync();
-
-    // Admin rolünü oluştur
-    if (!await roleManager.RoleExistsAsync("Admin"))
+    try
     {
-        await roleManager.CreateAsync(new IdentityRole("Admin"));
-    }
+        // SADECE DOĞRULAMA YAP - OTOMATİK OLUŞTURMA YAPMA
+        var userManager = serviceProvider.GetRequiredService<UserManager<AdminUser>>();
 
-    // Varsayılan admin kullanıcısını oluştur (sadece ilk çalıştırmada)
-    var adminEmail = "admin@armeltrade.com";
-    // ✅ Configuration'dan şifreyi alıyoruz
-    var adminPassword = configuration["AdminCredentials:Password"] ?? "Admin123!";
-    if (await userManager.FindByEmailAsync(adminEmail) == null)
-    {
-        var adminUser = new AdminUser
-        {
-            UserName = adminEmail,
-            Email = adminEmail,
-            FirstName = "Admin",
-            LastName = "User",
-            EmailConfirmed = true,
-            IsActive = true
-        };
+        var adminEmail = "admin@armeltrade.com";
+        var existingUser = await userManager.FindByEmailAsync(adminEmail);
 
-        var result = await userManager.CreateAsync(adminUser, adminPassword);
-        if (result.Succeeded)
+        if (existingUser != null)
         {
-            await userManager.AddToRoleAsync(adminUser, "Admin");
+            logger.LogInformation($"Admin kullanıcısı mevcut: {adminEmail}");
         }
+        else
+        {
+            logger.LogWarning($"Admin kullanıcısı bulunamadı! Manuel olarak oluşturmanız gerekiyor: {adminEmail}");
+        }
+    }
+    catch (Exception ex)
+    {
+        logger.LogError(ex, "Admin kullanıcısı kontrolü sırasında hata oluştu.");
     }
 }
