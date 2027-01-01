@@ -1,250 +1,48 @@
-# ?? ArmelTrade - Mobilya Aksesuarları E-Ticaret Yönetim Sistemi
+# ğŸ›‹ï¸ ArmelTrade - Mobilya AksesuarlarÄ± E-Ticaret YÃ¶netim Sistemi
 
-**Durum:** ? Production Ready
-**Version:** 2.0.0 (Clean)
-**.NET Version:** 8.0
-**Architecture:** Clean Architecture with DDD
+**Durum:** âœ… Production Ready  
+**Version:** 2.0.0 (Clean)  
+**.NET Version:** 8.0  
+**Architecture:** Clean Architecture with DDD  
 
 ---
 
-## ?? İçerik
+## ğŸ“‘ Ä°Ã§erik
 
-- [Proje Yapısı](#proje-yapısı)
+- [Proje YapÄ±sÄ±](#proje-yapÄ±sÄ±)
 - [Kurulum](#kurulum)
-- [Kullanım](#kullanım)
+- [KullanÄ±m](#kullanÄ±m)
 - [Admin Panel](#admin-panel)
-- [Özellikler](#özellikler)
+- [Ã–zellikler](#Ã¶zellikler)
+- [Teknik Detaylar](#teknik-detaylar)
+- [Gelecek GeliÅŸtirmeler](#gelecek-geliÅŸtirmeler)
 
 ---
 
-## ??? Proje Yapısı
+## ğŸ—ï¸ Proje YapÄ±sÄ±
 
-```
+```text
 ArmelTrade/
-??? ArmelTrade.Web/              # ASP.NET Core Web Application
-?   ??? Controllers/             # Public API Controllers
-?   ??? Views/                   # Public Views (Razor)
-?   ??? Areas/Admin/             # Admin Panel Area
-?   ??? wwwroot/                 # Static Files (CSS, JS)
-?
-??? ArmelTrade.Domain/           # Domain Layer
-?   ??? Entities/                # Domain Entities
-?       ??? Category
-?       ??? SubCategory
-?       ??? Product
-?       ??? ProductImage
-?
-??? ArmelTrade.Application/      # Application Layer
-?   ??? Services/                # Business Logic
-?   ??? Repositories/            # Repository Interfaces
-?   ??? DTOs/                    # Data Transfer Objects
-?   ??? Mappers/                 # AutoMapper Profiles
-?
-??? ArmelTrade.Infrastructure/   # Infrastructure Layer
-    ??? Repositories/            # Repository Implementations
-    ??? Data/                    # Database Context
-    ??? Migrations/              # EF Core Migrations
-```
-
----
-
-## ?? Kurulum
-
-### 1. Projeyi Clone Et
-```bash
-git clone <repository-url>
-cd ArmelTrade
-```
-
-### 2. Dependencies Yükle
-```bash
-dotnet restore
-```
-
-### 3. Database Oluştur
-```bash
-dotnet ef database update
-```
-
-### 4. Projeyi Çalıştır
-```bash
-dotnet run
-```
-
-Tarayıcında açın: `https://localhost:5001`
-
----
-
-## ?? Kullanım
-
-### ?? Genel Sitesi
-
-- **Ana Sayfa:** `https://localhost:5001/`
-  - Öne çıkan ürünleri gösterir
-  
-- **Tüm Ürünler:** `https://localhost:5001/Products`
-  - Kategori/Alt kategori filtrelemesi
-  
-- **Ürün Detayı:** `https://localhost:5001/ProductDetail/{id}`
-  - Ürün bilgileri, görseller
-  
-- **Arama:** Navbar'da arama çubuğu
-  - Real-time öneriler (3+ harf)
-  
-- **İletişim:** `https://localhost:5001/Contact`
-  - Mesaj formu
-  
-- **Hakkımızda:** `https://localhost:5001/About`
-
----
-
-## ?? Admin Panel
-
-### Giriş
-```
-URL:      https://localhost:5001/Admin
-Email:    admin@armeltrade.com
-Password: Admin123!
-```
-
-### Yönetilebilen İçerikler
-
-#### ?? Kategoriler
-- Yeni kategori oluşturma
-- Kategori düzenleme
-- Kategori silme
-- Aktif/Pasif durumu ayarlama
-- Otomatik slug oluşturma
-
-#### ?? Alt Kategoriler
-- Kategoriye bağlı alt kategoriler
-- Filtreleme combobox'ları
-- Otomatik slug oluşturma (Türkçe karakter dönüşümü)
-
-#### ?? Ürünler
-- Ürün oluşturma, düzenleme, silme
-- Kategori & Alt Kategori seçimi
-- **Şu andaki filtreleme:**
-  - Kategori combobox (Ürünler sayfasının sağında)
-  - Alt kategori combobox
-  - Filtreleri sıfırla butonu
-
-#### ??? Ürün Görselleri
-- Çoklu görsel yükleme
-- Ana görsel belirleme
-- Görsel silme
-- Alt metin (SEO) ekleme
-
-#### ?? Kullanıcılar
-- Admin kullanıcı listesi
-- Yeni admin ekleme
-- Kullanıcı aktif/pasif yapma
-
----
-
-## ? Özellikler
-
-### Backend (? Tamamlanmış)
-
-- ? **DDD Architecture** - Domain-Driven Design
-- ? **SOLID Principles** - Clean, maintainable code
-- ? **Repository Pattern** - Data access abstraction
-- ? **Service Layer** - Business logic separation
-- ? **Async/Await** - Performance optimized
-- ? **ASP.NET Core Identity** - Authentication & Authorization
-- ? **EF Core** - Database ORM
-- ? **Role-based Access** - Admin authorization
-- ? **CSRF Protection** - Anti-forgery tokens
-- ? **Input Validation** - Server-side validation
-
-### Frontend (? Tamamlanmış)
-
-- ? **Modern UI** - Red/White/Black theme
-- ? **Responsive Design** - Mobile, tablet, desktop
-- ? **Bootstrap 5** - Professional components
-- ? **Admin Panel** - Complete CRUD operations
-- ? **Search Functionality** - Real-time suggestions
-- ? **Pagination** - Future ready
-- ? **Category Navigation** - Mega menu
-- ? **Product Filtering** - Category & subcategory
-
----
-
-## ?? Admin Panel Operasyonları
-
-### Kategori Yönetimi
-```
-Dashboard > Kategoriler
-??? Yeni Kategori Ekle
-??? Kategori Düzenle
-??? Kategori Sil
-??? Aktif/Pasif Durumu Değiştir
-```
-
-### Ürün Yönetimi
-```
-Dashboard > Ürünler
-??? Tüm Ürünler (Filtreleme ile)
-??? Yeni Ürün Ekle
-??? Ürün Düzenle
-??? Görseller Yönet
-?   ??? Görsel Yükle
-?   ??? Ana Görsel Belirle
-?   ??? Görsel Sil
-??? Ürün Sil
-```
-
-### Alt Kategori Filtreleme
-```
-Ürünler Sayfasının Başında:
-??? Kategori Combobox (dropdown)
-??? Alt Kategori Combobox (dropdown)
-??? Sıfırla Butonu
-```
-
----
-
-## ?? Teknik Detaylar
-
-### Database
-- **Type:** SQLite
-- **Location:** `app.db`
-- **Migrations:** EF Core Migrations
-
-### Security
-- Password Policy: Min 6 char, uppercase, lowercase, digit
-- Account Lockout: 5 failed attempts, 15 min lockout
-- CSRF Protection: Anti-forgery tokens
-- Role-based Authorization: Admin only
-
-### Performance
-- Async operations throughout
-- Database caching ready
-- Lazy loading disabled (explicit loading)
-- Response caching attributes
-
----
-
-## ?? Notlar
-
-- Contact formu şu an log kaydı yapıyor (email servisi eklenebilir)
-- Database otomatik migration ile oluşturulur
-- Admin hesabı seed data'dan gelir
-- Türkçe karakter desteği tam
-
----
-
-## ?? Gelecek Geliştirmeler
-
-- [ ] Email notification servisi
-- [ ] Pagination sistemi
-- [ ] SEO meta tags
-- [ ] Caching implementation
-- [ ] API endpoints
-- [ ] Multi-language support
-- [ ] Analytics dashboard
-- [ ] Review/Rating system
-
----
-
-**?? Proje hazır! Sorun olursa bildirin.**
+â”œâ”€â”€ ArmelTrade.Web/              # ASP.NET Core Web Application
+â”‚   â”œâ”€â”€ Controllers/             # Public API & MVC Controllers
+â”‚   â”œâ”€â”€ Views/                   # Public Views (Razor)
+â”‚   â”œâ”€â”€ Areas/Admin/             # Admin Panel Area
+â”‚   â””â”€â”€ wwwroot/                 # Static Files (CSS, JS)
+â”‚
+â”œâ”€â”€ ArmelTrade.Domain/           # Domain Layer
+â”‚   â””â”€â”€ Entities/                # Domain Entities
+â”‚       â”œâ”€â”€ Category
+â”‚       â”œâ”€â”€ SubCategory
+â”‚       â”œâ”€â”€ Product
+â”‚       â””â”€â”€ ProductImage
+â”‚
+â”œâ”€â”€ ArmelTrade.Application/      # Application Layer
+â”‚   â”œâ”€â”€ Services/                # Business Logic
+â”‚   â”œâ”€â”€ Repositories/            # Repository Interfaces
+â”‚   â”œâ”€â”€ DTOs/                    # Data Transfer Objects
+â”‚   â””â”€â”€ Mappers/                 # AutoMapper Profiles
+â”‚
+â””â”€â”€ ArmelTrade.Infrastructure/   # Infrastructure Layer
+    â”œâ”€â”€ Repositories/            # Repository Implementations
+    â”œâ”€â”€ Data/                    # Database Context
+    â””â”€â”€ Migrations/              # EF Core Migrations
